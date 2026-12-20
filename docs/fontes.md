@@ -40,7 +40,7 @@ Cada fonte tem título, instituição, URL, data de acesso e o que foi usado. A 
 
 ## Ainda a obter na fonte primária (números do plano lidos em imprensa)
 
-FBSP, Retrato dos Feminicídios (50%, 41%, 5%, 3%, 27,1%, 81%, 98%, taxas 1,7, 1,2 e 1,1, 1.568 feminicídios); CNJ (945 mil e 619 mil, 90% em 48h, 53% no mesmo dia); Caderno do MJSP sobre as DEAMs; Cartilha das mulheres do CNJ. Nenhum desses números entra no site antes de conferido no original.
+FBSP, Retrato dos Feminicídios (50%, 41%, 5%, 3%, 27,1%, 81%, 98%, taxas 1,7, 1,2 e 1,1, 1.568 feminicídios); CNJ (números conferidos em 20/12/2026, ver B8 e B15 em docs/perguntas-projeto.md); Caderno do MJSP sobre as DEAMs; Cartilha das mulheres do CNJ. Nenhum desses números entra no site antes de conferido no original.
 
 ## Observações do M2 (20/12/2026)
 
@@ -56,4 +56,4 @@ FBSP, Retrato dos Feminicídios (50%, 41%, 5%, 3%, 27,1%, 81%, 98%, taxas 1,7, 1
 ## Observações do M5 (20/12/2026)
 
 - FBSP, infográfico "Retrato dos feminicídios no Brasil" (https://forumseguranca.org.br/wp-content/uploads/2026/03/infografico-dia-mulher-2026.pdf), lido por completo: confirma 1.568 feminicídios em 2025, alta de 14,5% sobre 2021, 50% em cidades até 100 mil (2024), taxas 1,7, 1,2 e 1,1, 5% e 3%, 81% e 40%, 98% e 73%. Os 41% das mulheres e os 27,1% vêm da cobertura da imprensa.
-- CNJ: as páginas devolveram 403 ao acesso automatizado. Os 53% no mesmo dia e 90% em 48 horas aparecem em resumos de busca que citam o CNJ. Os "945 mil pedidos" da página inicial do site não foram confirmados; o que apareceu foi "mais de 950 mil medidas protetivas apreciadas em 2025".
+- CNJ: as páginas devolveram 403 ao acesso automatizado, mas abriram no navegador do app e foram lidas por completo. Confirmado (19/05/2026): tempo médio de cerca de 14 dias em 2020 para cerca de 3 dias em 2026, 53% das decisões no mesmo dia e cerca de 90% dos pedidos analisados em até dois dias. Confirmado (11/05/2026): "em 2025, foram apreciadas mais de 950 mil medidas protetivas". O "945 mil pedidos" não foi confirmado e foi retirado do site. O "cerca de 620 mil concedidas" aparece na mesma página sem o ano explícito e não foi usado.

@@ -155,14 +155,18 @@ Datas de acesso em 20/12/2026, salvo indicação. As fontes marcadas como "lida 
 - **Informação utilizada:** 62 de 282 delegacias exclusivas da mulher informaram funcionar 24 horas (22,0%); 585 unidades identificadas e 530 respondentes
 - **Onde foi utilizada:** pergunta 4; página inicial do site
 
-### B8. Notas do CNJ sobre medidas protetivas (Pacto Contra o Feminicídio)
+### B8. Nos primeiros 100 dias do Pacto Contra o Feminicídio, CNJ fortalece ações de proteção às mulheres
 
-- **Autor ou instituição:** Conselho Nacional de Justiça (CNJ)
-- **Publicação:** 2026
-- **Link ou identificação da fonte:** https://www.cnj.jus.br/nos-primeiros-100-dias-do-pacto-contra-o-feminicidio-cnj-fortalece-acoes-de-protecao-as-mulheres/ e https://www.cnj.jus.br/protecao-mais-rapida-justica-concede-225-mil-medidas-protetivas-de-urgencia-no-primeiro-quadrimestre-do-ano/
-- **Data de acesso:** 20/12/2026. **As páginas devolveram erro 403 ao meu acesso automatizado e não foram lidas diretamente.** Os números foram lidos em resumos de busca que citam o CNJ
-- **Informação utilizada:** 53% das decisões no mesmo dia, cerca de 90% em até 48 horas, tempo médio de cerca de 14 dias em 2020. **Não conferido:** os "945 mil pedidos de medida protetiva em 2025" que aparecem na página inicial do site. O que encontrei no resumo de busca foi "mais de 950 mil medidas protetivas apreciadas em 2025", um número diferente. Esse dado precisa ser conferido no CNJ
-- **Onde foi utilizada:** página inicial do site (blocos "O tamanho do problema" e "A lei prevê"). Não é usada nas respostas acima
+- **Autor ou instituição:** Conselho Nacional de Justiça (Agência CNJ de Notícias)
+- **Publicação:** 19 de maio de 2026
+- **Link ou identificação da fonte:** https://www.cnj.jus.br/nos-primeiros-100-dias-do-pacto-contra-o-feminicidio-cnj-fortalece-acoes-de-protecao-as-mulheres/
+- **Data de acesso:** 20/12/2026 (a página recusou o acesso automatizado, com erro 403, e foi lida por completo no navegador)
+- **Informação utilizada:** o tempo médio de apreciação das medidas protetivas de urgência caiu de cerca de 14 dias em 2020 para aproximadamente três dias em 2026; 53% das decisões são proferidas no mesmo dia do ajuizamento; cerca de 90% dos pedidos são analisados em até dois dias
+- **Onde foi utilizada:** página inicial do site (bloco "A lei prevê. A realidade ainda não chegou")
+
+#### Decisão registrada em 20/12/2026 sobre os números do CNJ
+
+A versão anterior da página inicial dizia "945 mil pedidos de medida protetiva chegaram à Justiça em 2025". Esse número **não foi confirmado** em fonte primária e foi **retirado**. Regra adotada: só entra número do CNJ que a página oficial confirme, com ano, dizendo o que é (aqui, "apreciadas"). Textos que ficaram no site: "+950 mil medidas protetivas de urgência foram apreciadas pelo Judiciário em 2025 (CNJ, 11/05/2026)" e "cerca de 90% dos pedidos de medida protetiva são analisados em até dois dias, e 53% das decisões saem no mesmo dia do ajuizamento; o tempo médio caiu de cerca de 14 dias em 2020 para cerca de 3 dias em 2026 (CNJ, 19/05/2026)". O número exato de 2025 e a divisão entre pedidos e concedidas ficam sem uso até haver o dado primário.
 
 ### B9. Lei 14.541, de 3 de abril de 2023
 
@@ -215,3 +219,12 @@ Datas de acesso em 20/12/2026, salvo indicação. As fontes marcadas como "lida 
 - **Link ou identificação da fonte:** só o Mapa do Acolhimento teve o endereço conferido; para os demais, **o link não foi conferido nesta versão**
 - **Informação utilizada:** a existência desses projetos, para dizer o que o site faz de diferente (diagnóstico da lacuna por porte e pedido pronto), sem críticas a eles
 - **Onde foi utilizada:** README, "Parecidos e diferença", e página de metodologia do site
+
+### B15. CNJ se prepara para encontro nacional do Judiciário e apresenta estratégias baseadas em dados
+
+- **Autor ou instituição:** Conselho Nacional de Justiça (Agência CNJ de Notícias)
+- **Publicação:** 11 de maio de 2026
+- **Link ou identificação da fonte:** https://www.cnj.jus.br/cnj-se-prepara-para-encontro-nacional-do-judiciario-e-apresenta-estrategias-baseadas-em-dados/
+- **Data de acesso:** 20/12/2026 (lida no navegador)
+- **Informação utilizada:** "em 2025, foram apreciadas mais de 950 mil medidas protetivas". O texto usa "apreciadas", e não "pedidos" nem "concedidas", e o site usa a mesma palavra. A mesma página cita cerca de 620 mil medidas concedidas sem deixar explícito o ano, por isso esse número não foi usado
+- **Onde foi utilizada:** página inicial do site (bloco "O tamanho do problema")

@@ -14,8 +14,8 @@ document.addEventListener("DOMContentLoaded", function () {
 
     '<section aria-labelledby="h-prob"><h2 id="h-prob">O tamanho do problema</h2>' +
     '<div class="duo"><div><b>1.568</b>feminicídios no Brasil em 2025, alta de 14,5% desde 2021.<div class="src">FBSP</div></div>' +
-    '<div><b>945 mil</b>pedidos de medida protetiva chegaram à Justiça em 2025.<div class="src">CNJ</div></div></div>' +
-    '<p>Quase um milhão de mulheres por ano pedem proteção à Justiça. A morte é só o fim da história.</p></section>' +
+    '<div><b>+950 mil</b>medidas protetivas de urgência foram apreciadas pelo Judiciário em 2025.<div class="src">CNJ, 11/05/2026</div></div></div>' +
+    '<p>Em 2025, o Judiciário apreciou mais de 950 mil medidas protetivas. A morte é só o fim da história.</p></section>' +
 
     '<section aria-labelledby="h-cont"><h2 id="h-cont">Em cada 100 cidades, quantas têm delegacia da mulher?</h2>' +
     '<div class="seg" id="seg" role="group" aria-label="Tamanho da cidade">' +
@@ -41,7 +41,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
     '<section aria-labelledby="h-real"><h2 id="h-real">A lei prevê. A realidade ainda não chegou.</h2>' +
     '<div class="stat"><b>22%</b><div>das delegacias exclusivas da mulher informaram funcionar 24 horas (62 de 282), apesar de a lei exigir.<div class="src">Ministério da Justiça, 10º Diagnóstico, ano-base 2025</div></div></div>' +
-    '<div class="stat"><b>90%</b><div>dos pedidos de medida protetiva são analisados em até 48 horas, e 53% no mesmo dia. Em 2020, a média era de 14 dias.<div class="src">CNJ, 2026</div></div></div>' +
+    '<div class="stat"><b>90%</b><div>dos pedidos de medida protetiva são analisados em até dois dias, e 53% das decisões saem no mesmo dia do ajuizamento. O tempo médio caiu de cerca de 14 dias em 2020 para cerca de 3 dias em 2026.<div class="src">CNJ, 19/05/2026</div></div></div>' +
     '<p class="small">A Justiça acelerou. A pergunta é se a porta de entrada, a delegacia e a rede local, chega a todas as cidades.</p></section>' +
 
     '<section aria-labelledby="h-q"><p class="quote" id="h-q">Se a proteção é um direito de todas, por que o atendimento especializado depende de onde você mora?</p>' +

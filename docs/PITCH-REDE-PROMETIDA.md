@@ -36,7 +36,7 @@ Fonte principal: Fórum Brasileiro de Segurança Pública (FBSP), Retrato dos Fe
 
 **O tamanho:**
 - 1.568 feminicídios em 2025, alta de 14,5% desde 2021 (FBSP).
-- 945 mil pedidos de medida protetiva chegaram ao Judiciário em 2025 (CNJ). Quase um milhão de mulheres por ano pedem proteção à Justiça.
+- Em 2025, o Judiciário apreciou mais de 950 mil medidas protetivas (CNJ, 11/05/2026).
 
 **Onde pesa:**
 - **Metade dos feminicídios** aconteceu em cidades com até 100 mil habitantes, onde vivem **41% das mulheres do país**.
@@ -47,7 +47,7 @@ Fonte principal: Fórum Brasileiro de Segurança Pública (FBSP), Retrato dos Fe
 **A distância entre a lei e a prática:**
 - A Lei 14.541/2023 manda as delegacias da mulher funcionarem 24 horas, inclusive em fins de semana e feriados. Onde não há, manda priorizar o atendimento por agente feminina especializada na delegacia comum.
 - No 10º Diagnóstico do Ministério da Justiça (ano-base 2025), só 22% das delegacias exclusivas da mulher informaram funcionar 24 horas (62 de 282).
-- O CNJ informa que cerca de 90% dos pedidos de medida protetiva são analisados em até 48 horas e que 53% são analisados no mesmo dia. Em 2020, a média era de cerca de 14 dias. Ou seja, o Judiciário melhorou muito, mas a mulher precisa conseguir chegar até ele, e isso depende do atendimento local.
+- O CNJ informa (19/05/2026) que cerca de 90% dos pedidos de medida protetiva são analisados em até dois dias e que 53% das decisões saem no mesmo dia do ajuizamento. O tempo médio caiu de cerca de 14 dias em 2020 para cerca de 3 dias em 2026. Ou seja, o Judiciário melhorou muito, mas a mulher precisa conseguir chegar até ele, e isso depende do atendimento local.
 
 **Importante, dito com honestidade:** os números de feminicídio medem um tipo de crime, o mais grave. Não afirmamos que "todo crime está em cidade pequena". Afirmamos que, para a violência contra a mulher, a rede de proteção é mais fraca onde o risco medido é maior. Também não afirmamos que uma coisa causa a outra.
 
@@ -323,7 +323,7 @@ Por competência: delegacia e agente feminina são do Estado, centro de referên
 Metade dos feminicídios do Brasil acontece em cidades com até 100 mil habitantes, onde vivem 41% das mulheres. Nessas cidades, só 5% têm delegacia da mulher. A Rede Prometida mostra, para cada um dos 5.570 municípios, o que a fonte oficial registra e o que falta, orienta a mulher sobre o caminho de atendimento e gera um pedido de informação pronto, com perguntas e solicitações viáveis, para que uma vereadora, uma jornalista ou qualquer cidadã pergunte ao órgão certo o que está sendo feito. Sem cadastro, sem dados de vítima, sem custo. Toda mulher tem direito à proteção. O atendimento especializado ainda depende de onde ela mora.
 
 ### Versão falada de 1:30 (vídeo)
-1. (0:00) "Em 2025, o Brasil registrou 1.568 feminicídios. E quase um milhão de pedidos de medida protetiva."
+1. (0:00) "Em 2025, o Brasil registrou 1.568 feminicídios. E mais de 950 mil medidas protetivas apreciadas pelo Judiciário."
 2. (0:12) "Metade desses feminicídios aconteceu em cidades pequenas, onde vivem 41% das mulheres. Nelas, só 5% têm delegacia da mulher. Nas cidades médias, 81%."
 3. (0:28) "A lei já fala em atendimento 24 horas e em agente feminina. Mas ninguém mostra, cidade por cidade, o que existe. E quem poderia cobrar não tem como."
 4. (0:42) Consulta e diagnóstico: uma cidadã digita a cidade e vê o que a fonte registra, o que está sem informação e a comparação com cidades do mesmo porte.
