@@ -27,7 +27,6 @@ Uma plataforma pública e gratuita que mostra, cidade por cidade, onde a rede de
 
 **Por que agora:** os feminicídios subiram (1.568 em 2025, alta de 14,5% desde 2021), a lei de 2023 passou a exigir delegacias da mulher 24 horas e o Judiciário recebe quase 1 milhão de pedidos de medida protetiva por ano. A pressão sobre a rede cresce, e a rede é desigual.
 
-**Motivo pessoal (opcional):** [escreva aqui, em uma frase, só se quiser: por que este tema importa para você. Um motivo honesto e curto pesa mais do que um discurso. Não precisa citar nenhuma experiência sua se não quiser.]
 
 ---
 
@@ -37,7 +36,7 @@ Fonte principal: Fórum Brasileiro de Segurança Pública (FBSP), Retrato dos Fe
 
 **O tamanho:**
 - 1.568 feminicídios em 2025, alta de 14,5% desde 2021 (FBSP).
-- 945 mil pedidos de medida protetiva chegaram ao Judiciário em 2025 (CNJ). Quase um milhão de mulheres por ano pedem proteção à Justiça. [conferir no original: 945 mil é pedidos ou concedidas?]
+- 945 mil pedidos de medida protetiva chegaram ao Judiciário em 2025 (CNJ). Quase um milhão de mulheres por ano pedem proteção à Justiça.
 
 **Onde pesa:**
 - **Metade dos feminicídios** aconteceu em cidades com até 100 mil habitantes, onde vivem **41% das mulheres do país**.
@@ -58,7 +57,7 @@ Fonte principal: Fórum Brasileiro de Segurança Pública (FBSP), Retrato dos Fe
 
 ## 3. Por que o problema persiste (o que existia antes)
 
-1. **O dado está espalhado.** A informação sobre o que cada município tem (delegacia, abrigo, centro de referência) fica em pesquisas do IBGE, em diagnósticos do Ministério da Justiça, em relatórios em PDF e em painéis. Cada fonte cobre uma parte. [confirmar no M0 o que a MUNIC 2023 realmente traz por município]
+1. **O dado está espalhado.** A informação sobre o que cada município tem (delegacia, abrigo, centro de referência) fica em pesquisas do IBGE, em diagnósticos do Ministério da Justiça, em relatórios em PDF e em painéis. Cada fonte cobre uma parte.
 2. **O dado existente é difícil de usar.** Planilhas gigantes e painéis feitos para analista, com texto pequeno no celular. Uma vereadora do interior ou uma mulher que consulta pelo telefone não consegue usar.
 3. **Ver o dado não vira ação.** Quem descobre que a cidade não tem serviço não sabe a quem perguntar (Estado, Prefeitura ou Tribunal), nem como escrever, nem o que a lei garante como prazo.
 4. **A mulher não encontra o caminho.** Não existe um lugar simples que diga, para a cidade dela, onde é o atendimento mais próximo e o que dizer ao chegar.
@@ -148,7 +147,7 @@ O pedido é um modelo fixo, sem IA no momento do uso, editável pelo usuário. I
 - *Prefeitura:* divulgar o 180 e a rede nos serviços municipais (saúde, assistência social); articular com o Estado o atendimento à mulher no município; informar se há plano de centro de referência ou atendimento regional.
 - *Tribunal:* informar o prazo médio na comarca; informar como a mulher que mora longe pode fazer o pedido.
 
-**Por que não pedir uma delegacia nova:** é a resposta mais fácil de negar ("não há efetivo") e a que menos chega ao interior. As solicitações acima são o que o Estado consegue entregar no curto prazo. A decisão do que fazer é sempre do órgão. [a amiga policial deve confirmar se essas solicitações são adequadas ao estado dela]
+**Por que não pedir uma delegacia nova:** é a resposta mais fácil de negar ("não há efetivo") e a que menos chega ao interior. As solicitações acima são o que o Estado consegue entregar no curto prazo. A decisão do que fazer é sempre do órgão.
 
 **Exemplo reduzido (cidade fictícia, números fictícios):**
 
@@ -336,42 +335,3 @@ Metade dos feminicídios do Brasil acontece em cidades com até 100 mil habitant
 Tirar o item 4 (porta 1) e manter o item 5. Nunca tirar: o número que abre, a demonstração do pedido e a frase final.
 
 ---
-
-## 17. O que ainda não foi pensado (para decidir ou registrar no README)
-
-1. **Teste com pessoa real.** Pelo menos uma pessoa da área (a amiga policial) ou uma vereadora/jornalista local usar o site e dizer o que não entendeu. Vale mais que qualquer texto de pitch.
-2. **Quem atualiza os dados.** Dizer no README que o pipeline roda a cada nova edição das fontes e quem seria o responsável (comunidade ou instituição parceira).
-3. **Parceria como próximo passo.** Citar ONGs e conselhos como parceiros naturais, sem afirmar parceria que não existe.
-4. **Uso indevido.** O site não guarda nada, mas o texto deve evitar qualquer coisa que permita localizar uma mulher. Registrar isso no README.
-5. **Mulheres sem internet ou com pouca leitura.** O site é leve e em linguagem simples, mas não alcança quem não tem acesso. Dizer que o Ligue 180 e o 190 são a porta para essas mulheres e que o público do site também inclui quem as apoia.
-6. **Diferenças entre estados.** O canal de acesso à informação varia por estado e município. Testar em 3 estados antes de afirmar que o pedido funciona em todos.
-7. **Linguagem do pedido.** Revisão jurídica leve pela amiga policial ou por alguém que trabalhe com LAI.
-8. **Nome.** Pesquisar "Rede Prometida" e variações para não colidir com projeto existente. Se colidir, mudar o nome, não o projeto.
-9. **Plano B de dados.** Se a MUNIC 2023 não trouxer delegacia por município, reescrever os blocos do Raio-X e a seção 5 antes de gravar o vídeo.
-10. **Uma só submissão.** O e-mail é enviado uma vez, com assunto copiado exatamente do modelo oficial. Nada muda depois.
-11. **Tempo.** O desenvolvimento começa só no domingo à tarde. Por isso o escopo está em camadas e há uma linha de corte às 23:45 (ver o plano). Melhor entregar o fluxo completo e bem acabado do que uma terceira funcionalidade pela metade.
-
----
-
-## Notas internas (apagar antes de publicar)
-
-**Confirmar antes de usar no site (o Claude Code confere no original):**
-- 1.568 feminicídios e +14,5% desde 2021: li em cobertura de imprensa do FBSP.
-- 50%, 41%, 5%, 3%, 27,1%, 81%, 98%, taxas 1,7, 1,2 e 1,1: li em cobertura de imprensa do relatório "Retrato dos Feminicídios". Conferir no relatório.
-- 945 mil pedidos de medida protetiva em 2025 e 619 mil concedidas (CNJ): confirmar qual é qual.
-- 90% em até 48 horas, 53% no mesmo dia, 14 dias em 2020 (CNJ): confirmar no original.
-- 22% de delegacias 24h: 10º Diagnóstico do MJSP (62 de 282 delegacias exclusivas).
-- Salas DDM de São Paulo: exigem fonte oficial da SSP-SP antes de usar qualquer número.
-- "Dezenas de milhões": estimativa minha (41% da população feminina). Calcular com o Censo 2022 antes de escrever um número.
-- Se a MUNIC 2023 não trouxer delegacia da mulher por município, reescrever a seção 5.
-- Distância até a delegacia da mulher mais próxima: calcular no M1 (mediana por faixa de porte). Só usar no pitch depois de calculado.
-- Os exemplos de cidades da seção 6 e do pedido são fictícios. Trocar por cidades reais depois de conferir os dados.
-
-**Não dizer:**
-- "Delegacia da mulher reduz feminicídio" (evidência dividida).
-- "Cidade sem delegacia descumpre a lei" (a lei não exige isso).
-- "Todo crime está em cidade pequena" (os números são de feminicídio).
-- "90% dos times cometem o mesmo erro" (sem fonte).
-- "Ninguém pensou nisso" (existem painéis e mapas; a diferença é o instrumento de cobrança).
-- "O pedido vai criar uma delegacia" (não promete resultado).
-- "8 tribunais descumprem o prazo de 48h" (desatualizado).

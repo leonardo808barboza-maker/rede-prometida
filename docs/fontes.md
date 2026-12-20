@@ -16,8 +16,8 @@ Cada fonte tem título, instituição, URL, data de acesso e o que foi usado. A 
 
 | Id | Título | URL | Acesso | O que foi usado |
 |---|---|---|---|---|
-| L1 | Lei 14.541/2023 | https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2023/lei/L14541.htm | A conferir no M1 | Funcionamento 24h das delegacias da mulher e prioridade de agente feminina. Citar artigo exato após ler o texto |
-| L2 | Lei 12.527/2011 (Lei de Acesso à Informação) | https://www.planalto.gov.br/ccivil_03/_ato2011-2014/2011/lei/l12527.htm | Verificada pelo autor do plano em 20/12/2026, a reconferir no M3 | Arts. 11 (20 dias mais 10), 15 (recurso em 10 dias) e 45 (regras próprias de estados e municípios) |
+| L1 | Lei 14.541/2023 | https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2023/lei/L14541.htm | 20/12/2026 | Art. 3º, caput (funcionamento ininterrupto) e art. 4º (prioridade de agente feminina onde não há delegacia da mulher). Texto lido no Planalto |
+| L2 | Lei 12.527/2011 (Lei de Acesso à Informação) | https://www.planalto.gov.br/ccivil_03/_ato2011-2014/2011/lei/l12527.htm | 20/12/2026 | Art. 11, §§ 1º e 2º (20 dias mais 10), art. 15 (recurso em 10 dias) e art. 45 (regras próprias de estados e municípios). Texto lido no Planalto |
 
 ## Orientação (Caminho)
 
@@ -52,3 +52,8 @@ FBSP, Retrato dos Feminicídios (50%, 41%, 5%, 3%, 27,1%, 81%, 98%, taxas 1,7, 1
 - Prazos e recurso do pedido: Lei 12.527/2011, art. 11 (20 dias, prorrogáveis por mais 10), art. 15 (recurso em 10 dias) e art. 45 (regras próprias de estados e municípios), conferidos no texto da lei em 20/12/2026.
 - Atendimento por agente feminina onde não há delegacia da mulher e funcionamento 24 horas: Lei 14.541/2023.
 - Afirmações sobre Salas DDM de São Paulo e Plantão Digital de Minas não foram usadas no texto do pedido, porque falta a fonte oficial citada.
+
+## Observações do M5 (20/12/2026)
+
+- FBSP, infográfico "Retrato dos feminicídios no Brasil" (https://forumseguranca.org.br/wp-content/uploads/2026/03/infografico-dia-mulher-2026.pdf), lido por completo: confirma 1.568 feminicídios em 2025, alta de 14,5% sobre 2021, 50% em cidades até 100 mil (2024), taxas 1,7, 1,2 e 1,1, 5% e 3%, 81% e 40%, 98% e 73%. Os 41% das mulheres e os 27,1% vêm da cobertura da imprensa.
+- CNJ: as páginas devolveram 403 ao acesso automatizado. Os 53% no mesmo dia e 90% em 48 horas aparecem em resumos de busca que citam o CNJ. Os "945 mil pedidos" da página inicial do site não foram confirmados; o que apareceu foi "mais de 950 mil medidas protetivas apreciadas em 2025".

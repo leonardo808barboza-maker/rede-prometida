@@ -471,27 +471,3 @@ Em seguida execute apenas o M0 (seção 6): itens 1 a 7, o 9 (as 5 cidades viram
 
 Regras fixas para toda a sessão: siga docs/prototipo.html no M2. Nenhuma requisição externa no site. Nada de travessão nem meia-risca nos textos em português (a única exceção é o assunto do e-mail oficial, copiado do template). Escreva README, docs/fontes.md e docs/metodologia.md junto com cada marco.
 ```
-
-## 17. Objetivos do Chefe, ideias descartadas e pendências
-
-### Objetivos
-- Ficar em primeiro lugar (prêmio de R$ 450), com um projeto de causa social real e impacto, criativo, que funcione como peça de portfólio e currículo.
-- Caminho profissional: analista de dados evoluindo para engenharia de dados, sem se limitar a isso. O que mostra isso no repositório: pipeline reproduzível (`python -m pipeline.build`), testes, fontes documentadas, decisões explicadas no README.
-- Depois do envio o repositório fica congelado até 25/12. Post em redes e portfólio podem apontar para ele, mas nada pode ser alterado no repositório.
-
-### Ideias consideradas e descartadas nesta conversa
-Para responder "por que esta e não outra?" e para não repetir o caminho. Os motivos detalhados de cada uma estão na conversa de preparação; aqui só o que ficou registrado.
-- **LACUNA** (auditoria da qualidade de dados da segurança pública): plano B. Perdeu força porque não consegui confirmar o painel de qualidade da Senasp (Acórdão 999/2026 do TCU).
-- **Socorro em Silêncio** (como pedir socorro sem poder falar, por estado): plano B de alto risco.
-- **Idosos e crianças (Disque 100, Conselho Tutelar):** viraram roadmap de escala do mesmo motor.
-- Também consideradas e deixadas de lado: dinheiro do Fundo Nacional de Segurança Pública, guia de boletim de ocorrência, armas de CAC, desertos de bombeiros, corrida segura com dados do Strava e mapa de assaltos a partir da experiência pessoal. Ficaram de fora por aderência ao tema, risco de rotular bairros ou falta de dado público confiável.
-
-### Pendências que são do Chefe (o Claude Code não resolve)
-1. Responder se segunda-feira é folga ou dia de trabalho.
-2. Ver a resposta da amiga policial civil e ajustar o pedido e as solicitações.
-3. HostGator: subir um index.html de teste e confirmar HTTPS (M0, item 8).
-4. Pesquisar o nome e escolher as cidades vitrine reais quando os dados estiverem prontos.
-5. Gravar o vídeo de demonstração só se sobrar tempo (o pitch em texto com prints já atende).
-6. Enviar o e-mail uma única vez, com o assunto copiado do template.
-7. Pedir à amiga que revise o texto do Caminho e do pedido antes de publicar.
-8. Opcional: escrever o "motivo pessoal" em uma frase na seção 1 do pitch.
