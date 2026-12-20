@@ -54,7 +54,7 @@ docs/
   fontes.md            inventário de fontes
   metodologia.md       regras de classificação e limites
 data/raw/              dados brutos baixados das fontes
-pipeline/  site/  tests/   (M1 a M3)
+pipeline/  site/  tests/
 ```
 
 ## Limitações e próximos passos
@@ -63,13 +63,24 @@ Dados da MUNIC 2023 (respondida pelas prefeituras). Só delegacia física por mu
 
 ## Site (M2)
 
-Site est�tico em `site/` (HTML, CSS e JS puro, sem build, caminhos relativos). Para ver local, sirva a pasta `site` (o navegador n�o carrega os JSON por `file://`):
+Site estático em `site/` (HTML, CSS e JS puro, sem build, caminhos relativos). Para ver local, sirva a pasta `site` (o navegador não carrega os JSON por `file://`):
 
 ```powershell
 .\.venv\Scripts\python.exe -m http.server 8765 --directory site
 ```
 
-P�ginas: `index.html`, `cidade.html?c=CODIGO_IBGE`, `caminho.html`, `quem-cobra.html`, `metodologia.html`. O pedido (`oficio.html`) � o M3.
+Páginas: `index.html`, `cidade.html?c=CODIGO_IBGE`, `caminho.html`, `quem-cobra.html`, `oficio.html?c=CODIGO_IBGE` e `metodologia.html`. O pedido é um modelo fixo montado no navegador, sem IA e sem envio de dados.
 
-Rede: conferido na aba Network em 20/12/2026 (localhost): s� arquivos do pr�prio site (CSS, JS e JSON de `site/data`), nenhuma requisi��o a terceiros. O bot�o "Sair r�pido" apenas navega para um site neutro quando clicado.
+## Publicação e privacidade (M4)
 
+Ver a seção "Publicação" abaixo.
+
+
+## Publicação
+
+Passo a passo para subir `site/` pelo Gerenciador de Arquivos do cPanel: `docs/publicacao.md`. O site usa só caminhos relativos e foi testado em subpasta aninhada.
+
+Teste de privacidade (20/12/2026, aba Network e Resource Timing, site servido em subpasta `/a/b/rede/`): 11 páginas e estados (início com busca, cidades com delegacia, sem delegacia e com traço, caminho com e sem cidade, quem cobra, pedido com e sem cidade, metodologia e cidade inexistente), 0 requisições fora do próprio site, 0 cookies, 0 itens em localStorage e sessionStorage, 0 erros no console. A única saída para outro endereço é o botão "Sair rápido", que só navega quando o botão é clicado (ou Esc três vezes).
+
+Commit publicado: HASH_A_PREENCHER
+URL publicada: a preencher depois do envio pelo cPanel

@@ -42,13 +42,13 @@ Cada fonte tem t√≠tulo, institui√ß√£o, URL, data de acesso e o que foi usado. A 
 
 FBSP, Retrato dos Feminic√≠dios (50%, 41%, 5%, 3%, 27,1%, 81%, 98%, taxas 1,7, 1,2 e 1,1, 1.568 feminic√≠dios); CNJ (945 mil e 619 mil, 90% em 48h, 53% no mesmo dia); Caderno do MJSP sobre as DEAMs; Cartilha das mulheres do CNJ. Nenhum desses n√∫meros entra no site antes de conferido no original.
 
-## ObservaÁıes do M2 (20/12/2026)
+## Observa√ß√µes do M2 (20/12/2026)
 
-- N˙meros nacionais da p·gina inicial (FBSP, CNJ, MJSP) seguem o protÛtipo e foram lidos em imprensa ou relatÛrio secund·rio: conferir na fonte prim·ria antes da entrega.
-- O Caminho (`caminho.html`) usa sÛ o que o Guia pr·tico do Ligue 180 (MinistÈrio das Mulheres) sustenta: 190, 180, WhatsApp +55 (61) 99610-0180, delegacia da mulher ou comum, boletim de ocorrÍncia, medida protetiva e prazo de 48 horas. Passos sem fonte oficial do protÛtipo ("o que dizer", "o que guardar") foram retirados.
+- N√∫meros nacionais da p√°gina inicial (FBSP, CNJ, MJSP) seguem o prot√≥tipo e foram lidos em imprensa ou relat√≥rio secund√°rio: conferir na fonte prim√°ria antes da entrega.
+- O Caminho (`caminho.html`) usa s√≥ o que o Guia pr√°tico do Ligue 180 (Minist√©rio das Mulheres) sustenta: 190, 180, WhatsApp +55 (61) 99610-0180, delegacia da mulher ou comum, boletim de ocorr√™ncia, medida protetiva e prazo de 48 horas. Passos sem fonte oficial do prot√≥tipo ("o que dizer", "o que guardar") foram retirados.
 
-## ObservaÁıes do M3 (20/12/2026)
+## Observa√ß√µes do M3 (20/12/2026)
 
-- Prazos e recurso do pedido: Lei 12.527/2011, art. 11 (20 dias, prorrog·veis por mais 10), art. 15 (recurso em 10 dias) e art. 45 (regras prÛprias de estados e municÌpios), conferidos no texto da lei em 20/12/2026.
-- Atendimento por agente feminina onde n„o h· delegacia da mulher e funcionamento 24 horas: Lei 14.541/2023.
-- AfirmaÁıes sobre Salas DDM de S„o Paulo e Plant„o Digital de Minas n„o foram usadas no texto do pedido, porque falta a fonte oficial citada.
+- Prazos e recurso do pedido: Lei 12.527/2011, art. 11 (20 dias, prorrog√°veis por mais 10), art. 15 (recurso em 10 dias) e art. 45 (regras pr√≥prias de estados e munic√≠pios), conferidos no texto da lei em 20/12/2026.
+- Atendimento por agente feminina onde n√£o h√° delegacia da mulher e funcionamento 24 horas: Lei 14.541/2023.
+- Afirma√ß√µes sobre Salas DDM de S√£o Paulo e Plant√£o Digital de Minas n√£o foram usadas no texto do pedido, porque falta a fonte oficial citada.

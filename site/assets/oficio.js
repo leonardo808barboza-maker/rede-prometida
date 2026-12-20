@@ -1,4 +1,4 @@
-﻿/* Gerador do pedido de acesso à informação (Lei 12.527/2011). Modelo fixo, sem IA e sem envio de dados:
+/* Gerador do pedido de acesso à informação (Lei 12.527/2011). Modelo fixo, sem IA e sem envio de dados:
    o texto é montado no navegador a partir dos dados do município. Estrutura do protótipo e da seção 7 do plano. */
 document.addEventListener("DOMContentLoaded", function () {
   var app = document.getElementById("app");

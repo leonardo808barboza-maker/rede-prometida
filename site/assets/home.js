@@ -91,8 +91,9 @@ document.addEventListener("DOMContentLoaded", function () {
   RP.getJSON("data/resumo.json").then(function (r) {
     var a = r.ate_100_mil;
     document.getElementById("base-propria").textContent =
-      "Na base usada por este site (IBGE, MUNIC 2023, respondida pelas prefeituras), " + RP.pct(a.pct_se_sem_info_contasse_como_nao_ha) +
-      " dos " + RP.fmt(a.n_municipios) + " municípios com até 100 mil habitantes constam com delegacia da mulher. Os números das bolinhas são do FBSP.";
+      "Na base usada por este site (IBGE, MUNIC 2023): pelo menos " + RP.fmt(a.tem) + " de " + RP.fmt(a.n_municipios) +
+      " cidades até 100 mil informaram ter delegacia da mulher, segundo a prefeitura em 2023 (" + RP.pct(a.pct_se_sem_info_contasse_como_nao_ha) +
+      "). " + RP.fmt(a.nao_ha) + " informaram que não têm e " + RP.fmt(a.sem_info) + " não informaram. Os números das bolinhas são do FBSP.";
   }).catch(function () { });
 
   document.getElementById("pg").focus({ preventScroll: true });

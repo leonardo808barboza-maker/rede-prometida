@@ -130,3 +130,6 @@ O projeto foi planejado e desenvolvido com apoio do Claude (Anthropic). O site n
 | Juizado ou vara especializada, prazo de medida protetiva | Tribunal de Justiça do Estado (no DF, TJDFT) | Poder Judiciário |
 
 Dúvida de direcionamento (serviço dividido entre Estado e prefeitura): o texto manda "confira o destinatário antes de enviar". Esta regra ainda não foi validada por pessoa da área (policial ou jurista). O pedido nunca pede só uma delegacia nova: pergunta por agente feminina e sala reservada, sala com videoconferência, capacitação e atendimento regional. Canal de protocolo: o site manda procurar "Acesso à Informação", "e-SIC" ou "Fala.BR" no site do órgão (art. 45 permite regras próprias), sem inventar URL.
+
+
+A conferência feita à mão (M4): na base usada pelo site, pelo menos 281 de 5.251 cidades até 100 mil informaram ter delegacia da mulher, segundo a prefeitura em 2023 (5,4%); 3.634 informaram que não têm e 1.336 não informaram. A fórmula pública do site usa esse texto, com os três números, em vez de um percentual isolado.
