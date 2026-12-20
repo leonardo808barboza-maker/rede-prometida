@@ -28,7 +28,7 @@ O site não coleta dados, não tem login, não usa cookies de rastreio e não fa
 
 ## Versão entregue
 
-**Identificação da versão:** o link do commit entregue vai no e-mail de submissão. O conteúdo de `site/` neste repositório é idêntico ao do commit [`e2df995`](https://github.com/leonardo808barboza-maker/rede-prometida/commit/e2df995), que é a versão publicada na hospedagem. Depois desse commit só houve mudanças em documentação, fora de `site/` (confira com `git diff e2df995 HEAD --stat -- site`, que deve sair vazio).
+**Identificação da versão:** o link do commit entregue vai no e-mail de submissão. O conteúdo de `site/` neste repositório é idêntico ao do commit [`ef3d0f4`](https://github.com/leonardo808barboza-maker/rede-prometida/commit/ef3d0f4), que é a versão publicada na hospedagem. Depois desse commit só houve mudanças em documentação, fora de `site/` (confira com `git diff ef3d0f4 HEAD --stat -- site`, que deve sair vazio).
 
 O repositório e os materiais ficam acessíveis à organização de 21 a 25/12/2026, sem alteração da versão entregue.
 
