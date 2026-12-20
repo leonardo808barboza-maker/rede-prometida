@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#1E1B2E">
+<meta name="description" content="Rede Prometida: onde a rede de proteção à mulher não chega, cidade por cidade, e o pedido pronto para perguntar ao órgão certo.">
+<title>Rede Prometida (protótipo)</title>
+<style>
+:root{
+  --paper:#F6F1E9;--card:#FFFFFF;--ink:#1E1B2E;--ink2:#4A465C;--line:#DDD5C8;
+  --violet:#4B2A7B;--violet-soft:#EBE3F6;--sos:#B93A26;
+  --ok:#17594A;--ok-bg:#DDF0EA;--na:#7A4A0B;--na-bg:#F8E8CF;--no:#3F3B4D;--no-bg:#ECE7DF;
+  --serif:Georgia,"Iowan Old Style","Times New Roman",serif;
+  --sans:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.6 var(--sans);-webkit-text-size-adjust:100%}
+a{color:var(--violet)}
+.wrap{max-width:640px;margin:0 auto;padding:0 20px}
+.skip{position:absolute;left:-999px;top:0;background:#fff;padding:10px;z-index:99}
+.skip:focus{left:8px;top:8px}
+:focus-visible{outline:3px solid #8A5CD0;outline-offset:2px}
+.proto{background:#FFF4C9;color:#4A3B00;font-size:13px;line-height:1.4;padding:8px 0}
+.proto .wrap{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center}
+.proto a{color:#4A3B00;font-weight:600}
+.sos{position:sticky;top:0;z-index:30;background:var(--ink);color:#fff}
+.sos .wrap{display:flex;gap:8px;align-items:center;padding-top:8px;padding-bottom:8px;font-size:14px}
+.sos .lbl{flex:1 1 auto;line-height:1.25}
+.sos a.tel{color:#fff;font-weight:700;text-decoration:none;background:var(--sos);border-radius:999px;padding:0 12px;min-height:40px;display:inline-flex;align-items:center;white-space:nowrap}
+.sos button{background:transparent;border:1.5px solid #fff;color:#fff;border-radius:999px;padding:0 12px;font:inherit;font-size:14px;min-height:40px;cursor:pointer;white-space:nowrap}
+.brand{padding:18px 0 4px}
+.brand a{display:inline-flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);font-family:var(--serif);font-size:20px;font-weight:700}
+h1:focus{outline:none}
+h1,h2,h3{font-family:var(--serif);line-height:1.12;margin:0 0 .5em;color:var(--ink)}
+h1{font-size:clamp(32px,8.6vw,46px);letter-spacing:-.01em}
+h2{font-size:clamp(24px,6vw,30px)}
+h3{font-size:19px}
+p{margin:0 0 1em}
+.lead{font-size:19px;color:var(--ink2)}
+.small{font-size:14px;color:var(--ink2);line-height:1.5}
+.src{font-size:13px;color:var(--ink2);line-height:1.45}
+section{padding:34px 0;border-top:1px solid var(--line)}
+section.first{border-top:0;padding-top:20px}
+.search{position:relative;margin:18px 0 10px}
+.search input{width:100%;min-height:56px;font:inherit;font-size:18px;padding:0 16px;border:2px solid var(--ink);border-radius:12px;background:#fff;color:var(--ink)}
+.sug{list-style:none;margin:6px 0 0;padding:0;background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.sug li button{width:100%;text-align:left;background:#fff;border:0;border-top:1px solid var(--line);padding:14px 16px;font:inherit;min-height:52px;cursor:pointer;display:flex;justify-content:space-between;gap:8px}
+.sug li:first-child button{border-top:0}
+.sug li button:hover,.sug li button:focus-visible{background:var(--violet-soft)}
+.sug .uf{color:var(--ink2)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.pill{border:1.5px solid var(--ink);background:transparent;color:var(--ink);border-radius:999px;padding:0 14px;min-height:44px;font:inherit;font-size:15px;cursor:pointer}
+.pill[aria-pressed=true]{background:var(--ink);color:#fff}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:52px;padding:0 20px;border-radius:12px;border:2px solid var(--violet);background:var(--violet);color:#fff;font:inherit;font-weight:700;cursor:pointer;text-decoration:none}
+.btn.sec{background:transparent;color:var(--violet)}
+.btn.full{width:100%}
+.seg{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 18px}
+.grid{display:grid;grid-template-columns:repeat(10,1fr);gap:clamp(5px,1.8vw,9px);margin:6px 0 16px}
+.d{aspect-ratio:1;border-radius:50%;border:1.5px solid #CFC6B7;background:transparent;transition:background .3s,border-color .3s,transform .3s;transition-delay:calc(var(--i)*14ms)}
+.d.on{background:var(--violet);border-color:var(--violet);transform:scale(1.1)}
+.big{font-family:var(--serif);font-size:clamp(56px,16vw,84px);line-height:1;color:var(--violet);font-weight:700}
+.big span{font-size:.4em;color:var(--ink2);font-weight:400}
+.doors{display:grid;gap:10px;margin:18px 0 8px}
+.door{display:block;text-decoration:none;color:var(--ink);background:var(--card);border:2px solid var(--ink);border-radius:12px;padding:16px}
+.door b{display:block;font-family:var(--serif);font-size:21px;margin-bottom:4px}
+.door span{color:var(--ink2);font-size:15px;line-height:1.45}
+.door.p{background:var(--violet);border-color:var(--violet);color:#fff}
+.door.p span{color:#E9E1F5}
+.chk{display:inline-block;font-size:11px;background:var(--na-bg);color:var(--na);border-radius:6px;padding:1px 6px;margin:4px 6px 0 0;font-weight:700;line-height:1.4}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:14px 0 6px}
+.duo>div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px}
+.duo b{display:block;font-family:var(--serif);font-size:clamp(34px,10vw,46px);line-height:1;color:var(--violet);margin-bottom:6px}
+.rate{display:grid;grid-template-columns:88px 1fr 40px;gap:10px;align-items:center;font-size:15px;margin:8px 0}
+.rate .bar{margin:0}
+.stat{display:grid;grid-template-columns:104px 1fr;gap:14px;align-items:baseline;border-top:1px solid var(--line);padding:16px 0}
+.stat b{font-family:var(--serif);font-size:42px;line-height:1;color:var(--violet)}
+.quote{font-family:var(--serif);font-size:clamp(26px,7vw,34px);line-height:1.2;border-left:6px solid var(--violet);padding:4px 0 4px 16px;margin:0}
+.law{background:var(--violet-soft);border-radius:12px;padding:16px 18px}
+.steps{list-style:none;margin:0;padding:0;counter-reset:s}
+.steps li{counter-increment:s;display:grid;grid-template-columns:44px 1fr;gap:12px;padding:12px 0}
+.steps li::before{content:counter(s);width:44px;height:44px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;font-family:var(--serif);font-size:22px}
+.steps b{display:block}
+.nots{margin:0;padding-left:20px}
+.nots li{margin-bottom:6px}
+.crumb{display:inline-block;margin:14px 0 6px;font-size:15px}
+.tag{display:inline-block;font-size:13px;background:var(--na-bg);color:var(--na);border-radius:6px;padding:2px 8px;margin-bottom:8px}
+.meta{display:flex;flex-wrap:wrap;gap:6px 14px;color:var(--ink2);font-size:15px;margin-bottom:14px}
+.resume{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px;font-size:18px}
+details.row{background:var(--card);border:1px solid var(--line);border-radius:12px;margin-bottom:10px}
+details.row summary{list-style:none;cursor:pointer;padding:14px 16px;display:grid;grid-template-columns:1fr auto;gap:4px 10px;align-items:start;min-height:60px}
+details.row summary::-webkit-details-marker{display:none}
+details.row .nm{font-weight:700}
+details.row .sr{grid-column:1/-1;font-size:13px;color:var(--ink2)}
+details.row .more{padding:0 16px 14px;font-size:15px;color:var(--ink2)}
+.chip{font-size:13px;font-weight:700;border-radius:999px;padding:3px 10px;white-space:nowrap}
+.chip.ok{background:var(--ok-bg);color:var(--ok)}
+.chip.no{background:var(--no-bg);color:var(--no)}
+.chip.na{background:var(--na-bg);color:var(--na)}
+.bar{height:16px;border-radius:8px;background:#E4DCCF;position:relative;margin:6px 0 4px}
+.bar i{position:absolute;left:0;top:0;bottom:0;border-radius:8px;background:var(--violet)}
+.cmp .lb{display:flex;justify-content:space-between;font-size:15px;gap:10px}
+.help{border:2px solid var(--sos);border-radius:12px;padding:14px 16px;background:#fff}
+.help .tels{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}
+.help .tels a{background:var(--sos);color:#fff;text-decoration:none;font-weight:700;border-radius:10px;padding:0 16px;min-height:48px;display:inline-flex;align-items:center}
+.cta{position:sticky;bottom:0;z-index:20;background:var(--paper);border-top:1px solid var(--line);padding:10px 0}
+.cta .wrap{display:grid;gap:8px}
+.cta2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.cta2 .btn{min-height:46px;font-size:15px;padding:0 10px}
+label{display:block;font-weight:700;margin:16px 0 6px}
+select,textarea{width:100%;font:inherit;font-size:16px;border:2px solid var(--ink);border-radius:12px;background:#fff;color:var(--ink);padding:12px}
+select{min-height:52px}
+textarea{min-height:420px;line-height:1.5;font-size:15px}
+.acts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0}
+.after{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+.after ol{margin:0;padding-left:20px}
+.after li{margin-bottom:8px}
+details.m{border-top:1px solid var(--line);padding:6px 0}
+details.m summary{cursor:pointer;font-family:var(--serif);font-size:20px;font-weight:700;padding:12px 0;min-height:48px}
+details.m div{padding-bottom:12px}
+footer{background:var(--ink);color:#E9E5F2;padding:28px 0 40px;margin-top:20px;font-size:14px;line-height:1.5}
+footer a{color:#fff}
+#toast{position:fixed;left:50%;bottom:84px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:12px 16px;border-radius:12px;font-size:15px;max-width:90vw;z-index:50;opacity:0;pointer-events:none;transition:opacity .2s}
+#toast.show{opacity:1}
+#printout{display:none;white-space:pre-wrap;font:12pt/1.5 Georgia,serif;color:#000}
+.noscript{background:#fff;border-bottom:3px solid var(--sos);padding:14px 20px;font-size:17px}
+@media (prefers-reduced-motion:reduce){.d{transition:none}html{scroll-behavior:auto}#toast{transition:none}}
+@media (min-width:760px){body{font-size:18px}.wrap{max-width:720px}}
+@media print{.noprint{display:none!important}#printout{display:block!important}body{background:#fff}}
+</style>
+</head>
+<body>
+<noscript><div class="noscript"><b>Este site precisa de JavaScript.</b> Em perigo agora, ligue <a href="tel:190">190</a>. Para orientação, <a href="tel:180">Ligue 180</a>.</div></noscript>
+<a class="skip" href="#app">Ir para o conteúdo</a>
+
+<div class="proto noprint">
+<div class="wrap"><b>Protótipo.</b> Cidades e números locais são fictícios. Os números nacionais vêm das fontes citadas. Telas:
+<a href="#/">Início</a> <a href="#/cidade/0">Cidade pequena</a> <a href="#/cidade/1">Cidade média</a> <a href="#/cidade/2">Metrópole</a> <a href="#/caminho/0">Caminho</a> <a href="#/quem-cobra">Quem cobra</a> <a href="#/pedido/0">Pedido</a> <a href="#/metodo">Método</a></div>
+</div>
+
+<div class="sos noprint" role="region" aria-label="Ajuda imediata">
+<div class="wrap">
+<span class="lbl">Em perigo agora?</span>
+<a class="tel" href="tel:190" aria-label="Ligar 190, polícia">190</a>
+<a class="tel" href="tel:180" aria-label="Ligar 180, central de atendimento à mulher">Ligue 180</a>
+<button type="button" id="quick">Sair rápido</button>
+</div>
+</div>
+
+<div class="wrap noprint">
+<header class="brand">
+<a href="#/" aria-label="Rede Prometida, página inicial">
+<svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><g stroke="#4B2A7B" stroke-width="2" stroke-linecap="round"><path d="M8 12L20 8L32 14M8 12L12 28M20 8L22 22M32 14L22 22M12 28L22 22M22 22L30 32"/></g><g fill="#4B2A7B"><circle cx="8" cy="12" r="4"/><circle cx="20" cy="8" r="4"/><circle cx="32" cy="14" r="4"/><circle cx="22" cy="22" r="4"/></g><g fill="#F6F1E9" stroke="#4B2A7B" stroke-width="2"><circle cx="12" cy="28" r="3.5"/><circle cx="30" cy="32" r="3.5"/></g></svg>
+Rede Prometida
+</a>
+</header>
+</div>
+
+<main id="app" tabindex="-1" class="noprint"></main>
+
+<div id="printout" aria-hidden="true"></div>
+<div id="toast" role="status" aria-live="polite" aria-atomic="true"></div>
+
+<footer class="noprint">
+<div class="wrap">
+<p><b>Rede Prometida.</b> Transparência e orientação, não serviço de emergência. Em perigo, 190. Para orientação, 180.</p>
+<p>Os dados podem estar desatualizados. Ligue antes de ir. Dados de exemplo neste protótipo.</p>
+<p>Este site não tem login, não usa cookies de rastreio e não envia o que você digita a nenhum servidor. A hospedagem pode registrar acessos técnicos, como o endereço de IP.</p>
+<p><a href="#/metodo">Método, fontes e limites</a> · Desenvolvido com apoio do Claude (Anthropic) · Hackathon de Natal Papo de Dev RJ 2026</p>
+</div>
+</footer>
+
+<script>
+var CITIES=[
+{id:0,nome:"Vila Exemplo",uf:"AA",pop:"14 mil",popF:"7,1 mil",faixa:"até 20 mil",faixaUF:"cidades até 20 mil",st:{deam:"no",alt:"na",abrigo:"no",centro:"ok",patrulha:"na",juizado:"na"},cmpUF:6,cmpUFn:212,cmpBR:5,near:{nome:"Vila Vizinha",uf:"AA",km:67},fonte:"Prefeitura, MUNIC 2023"},
+{id:1,nome:"Cidade Média Exemplo",uf:"BB",pop:"182 mil",popF:"94 mil",faixa:"100 a 500 mil",faixaUF:"cidades de 100 a 500 mil",st:{deam:"ok",alt:"na",abrigo:"ok",centro:"ok",patrulha:"ok",juizado:"na"},cmpUF:78,cmpUFn:23,cmpBR:81,fonte:"Prefeitura, MUNIC 2023"},
+{id:2,nome:"Metrópole Exemplo",uf:"CC",pop:"1,2 milhão",popF:"640 mil",faixa:"mais de 500 mil",faixaUF:"cidades com mais de 500 mil",st:{deam:"ok",alt:"ok",abrigo:"ok",centro:"ok",patrulha:"ok",juizado:"ok"},cmpUF:100,cmpUFn:3,cmpBR:98,fonte:"Prefeitura, MUNIC 2023"}
+];
+var ROWS=[
+["deam","Delegacia da mulher","Unidade da Polícia Civil especializada em atender mulheres em situação de violência. É equipamento do Estado, não da prefeitura."],
+["alt","Atendimento especializado alternativo","Sala reservada ou atendimento por videoconferência com uma unidade especializada, dentro de uma delegacia comum. O nome muda de estado para estado."],
+["abrigo","Casa-abrigo","Moradia sigilosa e temporária para mulheres sob risco grave. Pode ser regional: uma casa pode atender várias cidades."],
+["centro","Centro de referência","Serviço que oferece acolhimento, orientação jurídica e apoio psicossocial."],
+["patrulha","Patrulha Maria da Penha","Equipe que acompanha mulheres que já têm medida protetiva."],
+["juizado","Juizado ou vara especializada","Unidade do Tribunal de Justiça que julga casos de violência doméstica e decide sobre medidas protetivas."]
+];
+var ALT=[
+["Agente feminina e sala reservada na delegacia comum","É o que a Lei 14.541/2023 manda priorizar onde não há delegacia da mulher: a mulher é atendida por agente feminina especializada, em espaço reservado."],
+["Sala especializada com videoconferência","A delegacia comum de plantão liga a mulher, por vídeo, a uma equipe especializada. Em São Paulo, as Salas DDM funcionam assim. Atendimento virtual não substitui o acolhimento presencial adequado, mas pode ser um passo."],
+["Capacitação obrigatória da equipe local","Treinamento de quem atende na primeira porta, para acolher sem culpabilizar e orientar sobre a medida protetiva."],
+["Atendimento regional","Uma unidade pode atender várias cidades. Por isso a ausência na base não prova que a mulher fique sem atendimento, e o pedido pergunta qual unidade atende o município."]
+];
+function altRows(){return ALT.map(function(r){return '<details class="row"><summary><span class="nm">'+r[0]+'</span></summary><div class="more">'+r[1]+'</div></details>'}).join("")}
+var CHIP={ok:["Tem, segundo a fonte","ok"],no:["Não há, segundo a fonte","no"],na:["Sem informação","na"]};
+var DOTS={5:"cidades com até 100 mil habitantes",81:"cidades médias",98:"cidades com mais de 500 mil habitantes"};
+var SEARCH=[
+{nome:"Vila Exemplo",uf:"AA",id:0},{nome:"Vila Exemplo",uf:"DD",id:null},{nome:"Vila Exemplar",uf:"AA",id:null},
+{nome:"Cidade Média Exemplo",uf:"BB",id:1},{nome:"Metrópole Exemplo",uf:"CC",id:2}
+];
+var app=document.getElementById("app");
+var toastEl=document.getElementById("toast");
+var toastT=null;
+function toast(t){toastEl.textContent=t;toastEl.classList.add("show");clearTimeout(toastT);toastT=setTimeout(function(){toastEl.classList.remove("show")},3200)}
+function norm(s){return s.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase()}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+
+function home(){
+return '<div class="wrap">'+
+'<section class="first"><h1>Toda mulher tem direito à proteção. O atendimento especializado ainda depende de onde ela mora.</h1>'+
+'<p class="lead">Veja o que a fonte oficial registra na rede de proteção à mulher da sua cidade, compare com cidades do mesmo tamanho e pergunte ao órgão certo o que está sendo feito.</p>'+
+'<div class="doors"><a class="door p" href="#/caminho/0"><b>Preciso de orientação</b><span>Veja o caminho de atendimento na sua cidade, em passos simples.</span></a><a class="door" href="#/quem-cobra"><b>Quero perguntar ao poder público</b><span>Para vereadoras, jornalistas, ONGs e conselhos.</span></a></div>'+
+'<div class="search"><label for="q" style="margin-top:0">Ou vá direto à sua cidade</label><input id="q" type="text" autocomplete="off" placeholder="Digite o nome da cidade" aria-controls="sug"><ul class="sug" id="sug" hidden></ul></div>'+
+'<div class="small">Ou veja um exemplo:</div>'+
+'<div class="chips"><a class="pill" href="#/cidade/0" style="display:inline-flex;align-items:center;text-decoration:none">Cidade pequena</a><a class="pill" href="#/cidade/1" style="display:inline-flex;align-items:center;text-decoration:none">Cidade média</a><a class="pill" href="#/cidade/2" style="display:inline-flex;align-items:center;text-decoration:none">Metrópole</a></div>'+
+'<p class="src" style="margin-top:14px">Sem cadastro. O que você digita fica só no seu aparelho.</p></section>'+
+
+'<section aria-labelledby="h-prob"><h2 id="h-prob">O tamanho do problema</h2>'+
+'<div class="duo"><div><b>1.568</b>feminicídios no Brasil em 2025, alta de 14,5% desde 2021.<div class="src">FBSP</div></div>'+
+'<div><b>945 mil</b>pedidos de medida protetiva chegaram à Justiça em 2025.<div class="src">CNJ</div></div></div>'+
+'<p>Quase um milhão de mulheres por ano pedem proteção à Justiça. A morte é só o fim da história.</p></section>'+
+
+'<section aria-labelledby="h-cont"><h2 id="h-cont">Em cada 100 cidades, quantas têm delegacia da mulher?</h2>'+
+'<div class="seg" id="seg" role="group" aria-label="Tamanho da cidade">'+
+'<button type="button" class="pill" data-n="5" aria-pressed="true">Até 100 mil hab.</button>'+
+'<button type="button" class="pill" data-n="81" aria-pressed="false">Médias</button>'+
+'<button type="button" class="pill" data-n="98" aria-pressed="false">Mais de 500 mil</button></div>'+
+'<div class="grid" id="dots" aria-hidden="true"></div>'+
+'<div class="big" id="big" aria-live="polite" aria-atomic="true">5<span> de 100</span></div>'+
+'<p id="dotcap" style="margin-top:8px"></p>'+
+'<p class="src">Fonte: Fórum Brasileiro de Segurança Pública, Retrato dos Feminicídios, dados de 2024. As faixas de porte seguem o relatório.</p></section>'+
+
+'<section aria-labelledby="h-num"><h2 id="h-num">Onde a violência pesa, a rede é menor</h2>'+
+'<div class="stat"><b>50%</b><div>dos feminicídios de 2024 ocorreram em cidades com até 100 mil habitantes, onde vivem 41% das mulheres do país.<div class="src">FBSP, Retrato dos Feminicídios, 2024</div></div></div>'+
+'<div class="stat"><b>5%</b><div>dessas cidades têm delegacia da mulher e 3% têm casa-abrigo. Só 27,1% têm ao menos um serviço especializado.<div class="src">FBSP, 2024</div></div></div>'+
+'<div class="stat"><b>81%</b><div>das cidades médias têm delegacia da mulher. Nas cidades com mais de 500 mil habitantes, 98%.<div class="src">FBSP, 2024</div></div></div>'+
+'<h3 style="margin-top:18px">Feminicídios por 100 mil mulheres</h3>'+
+'<div class="rate"><span>Pequenas</span><div class="bar" role="img" aria-label="1,7 por 100 mil nas cidades pequenas"><i style="width:100%"></i></div><b>1,7</b></div>'+
+'<div class="rate"><span>Médias</span><div class="bar" role="img" aria-label="1,2 por 100 mil nas cidades médias"><i style="width:71%"></i></div><b>1,2</b></div>'+
+'<div class="rate"><span>Grandes</span><div class="bar" role="img" aria-label="1,1 por 100 mil nas cidades grandes"><i style="width:65%"></i></div><b>1,1</b></div>'+
+'<p class="src">FBSP, 2024. Taxas em cidades pequenas variam muito de um ano para outro.</p>'+
+'<p class="small" style="margin-top:10px">O site não afirma que uma coisa causa a outra. Mostra que a rede é desigual justamente onde a violência pesa mais.</p></section>'+
+
+'<section aria-labelledby="h-real"><h2 id="h-real">A lei prevê. A realidade ainda não chegou.</h2>'+
+'<div class="stat"><b>22%</b><div>das delegacias exclusivas da mulher informaram funcionar 24 horas (62 de 282), apesar de a lei exigir.<div class="src">Ministério da Justiça, 10º Diagnóstico, ano-base 2025</div></div></div>'+
+'<div class="stat"><b>90%</b><div>dos pedidos de medida protetiva são analisados em até 48 horas, e 53% no mesmo dia. Em 2020, a média era de 14 dias.<div class="src">CNJ, 2026</div></div></div>'+
+'<p class="small">A Justiça acelerou. A pergunta é se a porta de entrada, a delegacia e a rede local, chega a todas as cidades.</p></section>'+
+
+'<section aria-labelledby="h-q"><p class="quote" id="h-q">Se a proteção é um direito de todas, por que o atendimento especializado depende de onde você mora?</p>'+
+'<div class="law" style="margin-top:22px"><b>O que a lei prevê.</b> A Lei 14.541/2023 manda as delegacias da mulher funcionarem 24 horas, inclusive em fins de semana e feriados. Onde não há delegacia da mulher, a delegacia existente deve priorizar o atendimento por agente feminina. A lei não exige uma delegacia da mulher em cada município.</div></section>'+
+
+'<section aria-labelledby="h-alt"><h2 id="h-alt">Nem toda cidade precisa de uma delegacia nova</h2><p>Criar uma delegacia da mulher exige delegada, equipe, prédio e orçamento do Estado. Uma cidade de 15 mil habitantes dificilmente terá uma no curto prazo. Por isso o pedido pergunta também por caminhos mais viáveis:</p>'+altRows()+'<p class="src">Toque para entender cada um. Fontes: Lei 14.541/2023 e Caderno do Ministério da Justiça sobre as delegacias da mulher.</p></section>'+
+
+'<section aria-labelledby="h-how"><h2 id="h-how">Como funciona</h2>'+
+'<ol class="steps"><li><div><b>Veja a sua cidade</b>O que a fonte oficial registra, sempre com fonte e ano.</div></li>'+
+'<li><div><b>Compare</b>Com cidades do mesmo tamanho, no seu estado e no país.</div></li>'+
+'<li><div><b>Pergunte</b>Um pedido de informação pronto, para o órgão certo, com perguntas e solicitações viáveis. Você revisa e envia.</div></li>'+
+'<li><div><b>Use a resposta</b>A resposta do órgão é informação pública. Vereadoras levam à Câmara, jornalistas à pauta, ONGs ao relatório. Sem resposta no prazo, cabe recurso.</div></li></ol></section>'+
+
+'<section aria-labelledby="h-not"><h2 id="h-not">O que este site não faz</h2>'+
+'<ul class="nots"><li>Não recebe relato de vítima nem guarda dados de quem usa.</li><li>Não é guia de emergência. Em perigo, ligue 190.</li><li>Não afirma que delegacia reduz crime.</li><li>Não diz que uma cidade é segura ou perigosa, nem faz ranking.</li></ul>'+
+'<p style="margin-top:14px"><a href="#/metodo">Ver método, fontes e limites</a></p></section></div>';
+}
+
+function cidade(id){
+var c=CITIES[id]||CITIES[0];
+var s=c.st.deam;
+var frase=s==="ok"?"Segundo a prefeitura, em 2023, o município tem delegacia da mulher. Entre as "+c.faixaUF+" em "+c.uf+", "+c.cmpUF+"% também têm.":
+s==="no"?"Segundo a prefeitura, em 2023, o município não tem delegacia da mulher. Entre as "+c.faixaUF+" em "+c.uf+", "+c.cmpUF+"% têm. Isso não prova que a mulher fique sem atendimento: ela pode ser atendida na delegacia comum ou em outra cidade.":
+"A fonte oficial não traz informação sobre delegacia da mulher neste município. Isso não significa que não exista.";
+var rows=ROWS.map(function(r){var st=CHIP[c.st[r[0]]];
+return '<details class="row"><summary><span class="nm">'+r[1]+'</span><span class="chip '+st[1]+'">'+st[0]+'</span><span class="sr">'+c.fonte+'</span></summary><div class="more">'+r[2]+'</div></details>'}).join("");
+var near=(c.near&&s!=="ok")?'<section aria-labelledby="h-near"><h2 id="h-near">Delegacia da mulher mais próxima</h2><div class="resume"><b>'+c.near.nome+' ('+c.near.uf+')</b>, a cerca de <b>'+c.near.km+' km</b> em linha reta entre as sedes.<div class="src" style="margin-top:8px">Município mais próximo que consta com delegacia da mulher na fonte. Não é o trajeto. Ligue antes de ir: horário e dados podem estar desatualizados.</div></div></section>':"";
+var alt=(s!=="ok")?'<section aria-labelledby="h-alt"><h2 id="h-alt">O que pode existir no lugar de uma delegacia da mulher</h2>'+altRows()+'<p class="src">O pedido de informação pergunta por cada um desses caminhos.</p></section>':"";
+var lei=(s==="ok")?"A delegacia da mulher deve funcionar 24 horas, inclusive em fins de semana e feriados (Lei 14.541/2023). Confirme por telefone o horário de funcionamento.":"Onde não há delegacia da mulher, a delegacia existente deve priorizar o atendimento da mulher por agente feminina especializada (Lei 14.541/2023). Qualquer delegacia pode registrar ocorrência.";
+return '<div class="wrap"><a class="crumb" href="#/">Voltar ao início</a>'+
+'<span class="tag">Cidade fictícia, números de exemplo</span>'+
+'<h1 id="pg" tabindex="-1">'+esc(c.nome)+', '+c.uf+'</h1>'+
+'<div class="meta"><span>'+c.pop+' habitantes</span><span>'+c.popF+' mulheres (Censo 2022)</span><span>Faixa: '+c.faixa+'</span></div>'+
+'<div class="resume">'+frase+'</div>'+
+'<p style="margin:12px 0 0"><a class="btn sec full" href="#/caminho/'+c.id+'">Ver o caminho de atendimento aqui</a></p>'+
+'<section style="border:0;padding-top:26px"><h2>O que a fonte registra</h2>'+rows+
+'<p class="src">Toque em cada item para entender o que é. Quem responde à MUNIC é a prefeitura, e a delegacia da mulher é do Estado. Ausência na base não prova ausência na cidade. Um serviço pode estar em outra cidade e atender a região.</p></section>'+
+'<section aria-labelledby="h-cmp"><h2 id="h-cmp">Comparação com cidades do mesmo tamanho</h2><div class="cmp">'+
+'<div class="lb"><span>Em '+c.uf+' ('+c.cmpUFn+' cidades)</span><b>'+c.cmpUF+'%</b></div><div class="bar" role="img" aria-label="'+c.cmpUF+' por cento das cidades do mesmo porte em '+c.uf+' têm delegacia da mulher"><i style="width:'+c.cmpUF+'%"></i></div>'+
+'<div class="lb" style="margin-top:12px"><span>Brasil</span><b>'+c.cmpBR+'%</b></div><div class="bar" role="img" aria-label="'+c.cmpBR+' por cento no Brasil"><i style="width:'+c.cmpBR+'%"></i></div></div>'+
+'<p class="src" style="margin-top:8px">Percentual de cidades da faixa "'+c.faixa+'" com delegacia da mulher. Números de exemplo neste protótipo.</p></section>'+
+near+alt+'<section aria-labelledby="h-lei"><h2 id="h-lei">O que a lei prevê aqui</h2><div class="law">'+lei+'</div></section>'+
+'<section aria-labelledby="h-help"><div class="help"><h3 id="h-help">Precisa de ajuda agora?</h3><div class="tels"><a href="tel:190">Ligar 190</a><a href="tel:180">Ligar 180</a></div><p class="small" style="margin:0">Em perigo, ligue 190. O 180 orienta e encaminha, a qualquer hora. Ligue antes de ir a qualquer serviço: os dados do site podem estar desatualizados ('+c.fonte+').</p></div></section>'+
+'<section aria-labelledby="h-out" style="border:0"><h2 id="h-out">Levar com você</h2><div class="cta2"><button class="btn sec" type="button" id="share">Copiar link</button><button class="btn sec" type="button" id="ficha">Imprimir ficha</button><button class="btn sec" type="button" id="csv">Baixar dados (CSV)</button></div></section><div style="height:12px"></div></div>'+
+'<div class="cta noprint"><div class="wrap"><a class="btn full" href="#/pedido/'+c.id+'">Pergunte ao órgão</a></div></div>';
+}
+
+function pedidoText(c,role,dest){
+var papel={cidada:"Na qualidade de cidadã",vereador:"Na qualidade de vereador(a)",jornalista:"Na qualidade de jornalista, para fins de reportagem",ong:"Em nome de organização da sociedade civil",conselho:"Em nome de conselho municipal"}[role];
+var orgao={ssp:"Secretaria de Segurança Pública do Estado "+c.uf+" e Delegacia-Geral da Polícia Civil",pref:"Prefeitura Municipal de "+c.nome+" (Secretaria da Mulher ou de Assistência Social)",tj:"Tribunal de Justiça do Estado "+c.uf}[dest];
+var dado=c.st.deam==="ok"?"consta com delegacia da mulher":c.st.deam==="no"?"não consta com delegacia da mulher":"não tem informação registrada sobre delegacia da mulher";
+var q={
+ssp:["Como é feito, hoje, o atendimento de mulheres em situação de violência na delegacia que atende o município? Há agente feminina e espaço reservado?","Qual é o canal oficial para a mulher registrar ocorrência e solicitar medida protetiva de urgência?","Qual é o horário de funcionamento da unidade que atende o município e qual é a unidade especializada mais próxima?","Há previsão de ampliar a rede no município ou na região, por exemplo com sala especializada, atendimento por videoconferência com unidade especializada ou capacitação da equipe local? Existe cronograma?"],
+pref:["Quais serviços municipais de atendimento à mulher em situação de violência existem (centro de referência, acolhimento, patrulha, articulação com a delegacia)? Onde funcionam e em quais horários?","Como a mulher é encaminhada à delegacia e à Justiça, e há acompanhamento posterior?","Há convênio ou articulação com o Estado para atendimento especializado no município?","Há previsão orçamentária ou plano para ampliar ou criar serviços?"],
+tj:["Qual é o fluxo e o prazo médio de análise de pedidos de medida protetiva de urgência na comarca que atende o município?","Há vara ou juizado especializado que atenda o município? Se não, qual unidade atende?","Existe forma de a mulher solicitar a medida sem se deslocar à sede da comarca?","Quais são os dados do tribunal sobre prazo de análise na comarca no último ano?"]
+}[dest];
+var sol={
+ssp:["Divulgar de forma acessível o canal e o horário de atendimento da unidade que atende o município.","Informar se há agente feminina e espaço reservado no atendimento à mulher na delegacia comum e, se não houver, avaliar sua implantação, conforme a Lei 14.541/2023.","Avaliar sala especializada ou atendimento por videoconferência com unidade especializada, onde não houver unidade no município.","Avaliar a capacitação da equipe local para o atendimento à mulher."],
+pref:["Divulgar o Ligue 180 e a rede de atendimento nos serviços municipais, como saúde e assistência social.","Articular com o Estado o atendimento especializado à mulher no município.","Informar se há plano de centro de referência ou de atendimento regional, e como o município pode participar."],
+tj:["Informar o prazo médio de análise de medida protetiva na comarca, com a data do dado.","Informar como a mulher que mora longe da sede da comarca pode fazer o pedido.","Avaliar a divulgação desse canal à população do município."]
+}[dest];
+return "Assunto: Pedido de informação sobre a rede de atendimento à mulher em situação de violência em "+c.nome+" ("+c.uf+")\n\n"+
+({ssp:"À ",pref:"À ",tj:"Ao "}[dest])+orgao+",\n\n"+
+papel+", com base na Lei de Acesso à Informação (Lei 12.527/2011), solicito as informações abaixo.\n\n"+
+"Contexto. Segundo a fonte oficial consultada ("+c.fonte+"), o município de "+c.nome+" ("+c.uf+"), com cerca de "+c.pop+" habitantes, "+dado+"."+(c.near&&c.st.deam!=="ok"?" O município mais próximo que consta com delegacia da mulher é "+c.near.nome+" ("+c.near.uf+"), a cerca de "+c.near.km+" km em linha reta entre as sedes.":"")+" Entre as "+c.faixaUF+" em "+c.uf+", "+c.cmpUF+"% constam com delegacia da mulher. A Lei 14.541/2023 determina o funcionamento 24 horas das delegacias da mulher e, onde não houver, a prioridade de atendimento da mulher por agente feminina especializada.\n\n"+
+"Perguntas:\n"+q.map(function(x,i){return (i+1)+". "+x}).join("\n")+"\n\n"+
+"Solicitações (peço que o órgão avalie e informe o que for viável):\n"+sol.map(function(x){return "- "+x}).join("\n")+"\n\n"+
+"Solicito resposta por escrito, no prazo do art. 11 da Lei 12.527/2011 (20 dias, prorrogáveis por mais 10 mediante justificativa). Os dados acima são oficiais e podem estar desatualizados. Peço que o órgão corrija o que estiver defasado.\n\n"+
+"Atenciosamente,\n[seu nome]\n[e-mail ou telefone para resposta]\n[data]";
+}
+
+function pedido(id){
+var c=CITIES[id]||CITIES[0];
+return '<div class="wrap"><a class="crumb" href="#/cidade/'+c.id+'">Voltar para '+esc(c.nome)+'</a>'+
+'<h1 id="pg" tabindex="-1">Pedido de informação</h1>'+
+'<p class="lead">Um modelo pronto, com os dados de '+esc(c.nome)+'. Você revisa, edita e envia pelo canal do órgão.</p>'+
+'<div class="law" style="margin:12px 0">O pedido pergunta como a mulher é atendida hoje e se existem, ou estão previstos: agente feminina e sala reservada, sala com videoconferência, capacitação da equipe e atendimento regional. Ele traz também solicitações viáveis no curto prazo e <b>não pede só</b> "criem uma delegacia".</div>'+
+'<span class="tag">Dados de exemplo</span>'+
+'<label for="role">Quem está pedindo?</label><select id="role"><option value="cidada">Cidadã ou cidadão</option><option value="vereador">Vereadora ou vereador</option><option value="jornalista">Jornalista</option><option value="ong">Organização da sociedade civil</option><option value="conselho">Conselho municipal</option></select>'+
+'<label for="dest">Para quem enviar?</label><select id="dest"><option value="ssp">Secretaria de Segurança Pública do estado (delegacias)</option><option value="pref">Prefeitura (serviços municipais)</option><option value="tj">Tribunal de Justiça (medidas protetivas)</option></select>'+
+'<p class="src" id="why" style="margin-top:6px"></p>'+
+'<label for="txt">Texto do pedido (você pode editar)</label><textarea id="txt"></textarea>'+
+'<div class="acts"><button class="btn" type="button" id="cp">Copiar texto</button><button class="btn sec" type="button" id="ml">Abrir no e-mail</button><button class="btn sec" type="button" id="pr">Imprimir ou salvar PDF</button><button class="btn sec" type="button" id="wa">Compartilhar o site</button></div>'+
+'<p class="src">Este texto é um modelo para revisão, não aconselhamento jurídico. O site não guarda o que você escreve. Para protocolar, procure o "Acesso à Informação" ou o "e-SIC" no site do órgão.</p>'+
+'<section aria-labelledby="h-af"><div class="after"><h3 id="h-af">Depois de enviar</h3><ol><li>Guarde o número de protocolo.</li><li>O órgão deve responder em até 20 dias, prorrogáveis por mais 10 com justificativa (Lei 12.527/2011, art. 11).</li><li>Se negarem ou não responderem, é possível recorrer em até 10 dias da ciência da decisão (art. 15).</li><li>Se receber a resposta, ela é informação pública. Vereadoras podem levá-la à Câmara, jornalistas à pauta e ONGs ao relatório.</li></ol></div></section></div>';
+}
+
+function caminho(id){
+var c=CITIES[id]||CITIES[0];
+var opts=CITIES.map(function(x){return '<option value="'+x.id+'"'+(x.id===c.id?' selected':'')+'>'+x.nome+' ('+x.uf+')</option>'}).join("");
+var tem=c.st.deam==="ok";
+var onde=tem?`Segundo a fonte, ${esc(c.nome)} tem delegacia da mulher. Confirme o horário por telefone antes de ir.`:`Segundo a fonte, não consta delegacia da mulher em ${esc(c.nome)}. Isso não quer dizer que não haja atendimento: pela Lei 14.541/2023, a delegacia existente deve priorizar o atendimento da mulher por agente feminina, e qualquer delegacia pode registrar a ocorrência <span class="chk">confirmar em fonte oficial</span>.`;
+var near=(c.near&&!tem)?`<div class="resume" style="margin-top:10px">Delegacia da mulher mais próxima que consta na fonte: <b>${esc(c.near.nome)} (${c.near.uf})</b>, a cerca de <b>${c.near.km} km</b> em linha reta entre as sedes. Não é o trajeto. Pergunte ao 180 qual unidade atende a sua região.</div>`:"";
+return `<div class="wrap"><a class="crumb" href="#/">Voltar ao início</a>
+<h1 id="pg" tabindex="-1">O caminho de atendimento</h1>
+<p class="lead">Passos simples para quem precisa de orientação. Em perigo agora, ligue 190.</p>
+<span class="tag">Esboço: cada passo será conferido em fonte oficial e revisado antes de publicar</span>
+<label for="cs">Sua cidade (exemplos do protótipo)</label><select id="cs">${opts}</select>
+<section style="border:0;padding-top:18px"><h2>Onde procurar</h2><div class="resume">${onde}</div>${near}</section>
+<section aria-labelledby="h-pas"><h2 id="h-pas">Passo a passo</h2>
+<ol class="steps">
+<li><div><b>Em perigo agora? Ligue 190.</b>É a polícia, a qualquer hora.</div></li>
+<li><div><b>Ligue 180 para saber a unidade mais próxima</b>O 180 orienta e encaminha. Pergunte onde fica a unidade que atende a sua região e o horário.<span class="chk">WhatsApp do 180: confirmar número oficial</span></div></li>
+<li><div><b>Ligue antes de ir</b>Os dados e horários do site podem estar desatualizados.</div></li>
+<li><div><b>Na delegacia, diga o que você quer</b>Por exemplo: "Quero registrar uma ocorrência de violência doméstica e pedir medida protetiva de urgência."<span class="chk">revisar com fonte oficial</span></div></li>
+<li><div><b>Conte o que aconteceu</b>O que, quando e onde, e se há filhos ou outras pessoas em risco. Guarde fotos, mensagens e laudos, se tiver.<span class="chk">revisar com a amiga policial</span></div></li>
+<li><div><b>Depois do pedido</b>A Justiça deve analisar a medida protetiva em até 48 horas. Em 2026, cerca de 90% dos pedidos foram analisados nesse prazo (CNJ).</div></li>
+<li><div><b>Procure apoio</b>Centro de referência, quando houver na sua cidade (veja o Raio-X), ou o 180.</div></li></ol></section>
+<section aria-labelledby="h-long"><h2 id="h-long">Se a unidade for longe</h2><p>Pergunte ao 180 se há atendimento mais perto, inclusive sala especializada ou atendimento por videoconferência, onde existir. Atendimento virtual não substitui o acolhimento presencial, mas pode ser um primeiro passo.</p></section>
+<section aria-labelledby="h-priv"><h2 id="h-priv">Cuidado com rastros</h2><p>Se você mora com quem agride, use uma aba anônima. O botão Sair rápido leva a outro site, mas não apaga o histórico do navegador. Este site não guarda o que você digita.</p></section>
+<section aria-labelledby="h-more"><div class="help"><h3 id="h-more">Quer saber mais sobre a sua cidade?</h3><div class="tels"><a href="#/cidade/${c.id}" style="background:var(--violet)">Ver o que a fonte registra</a></div><p class="small" style="margin:0">Este site não é um serviço de atendimento e não substitui o 190 nem o 180.</p></div></section></div>`;
+}
+
+function quemCobra(){
+function r(t,items){return '<details class="row"><summary><span class="nm">'+t+'</span></summary><div class="more"><ul class="nots">'+items.map(function(i){return '<li>'+i+'</li>'}).join("")+'</ul></div></details>'}
+return `<div class="wrap"><a class="crumb" href="#/">Voltar ao início</a>
+<h1 id="pg" tabindex="-1">Para quem pode perguntar e cobrar</h1>
+<p class="lead">Vereadoras e vereadores, jornalistas, ONGs, conselhos municipais e qualquer cidadã. Os dados são públicos. O que faltava era um caminho para transformá-los em pergunta.</p>
+<section style="border:0;padding-top:14px"><h2>O que cada um encontra aqui</h2>
+${r("Vereadoras e vereadores",["Pedido de informação pronto, com os números da cidade e o órgão certo.","Ficha da cidade para imprimir e levar à Câmara.","Perguntas objetivas para audiências e sessões. <span class='chk'>conferir instrumentos da Câmara</span>"])}
+${r("Jornalistas",["Números com fonte e ano, prontos para pauta.","Pedido de posição ao órgão responsável.","Dados da cidade para baixar em planilha (CSV).","Cuidado: taxas em cidades pequenas variam muito de um ano para outro. Não faça ranking."])}
+${r("ONGs e conselhos municipais",["Comparação com cidades do mesmo porte no estado.","Pedido de informação e acompanhamento do prazo.","Na próxima versão: painel público com as respostas recebidas, por compartilhamento voluntário."])}
+${r("Pesquisadoras e pesquisadores",["Planilha aberta com todos os municípios, com fonte, ano e metodologia.","Código do pipeline no repositório, para reproduzir os números."])}
+${r("Cidadãs e cidadãos",["O mesmo pedido, em linguagem simples, para o órgão certo.","Passo a passo do protocolo, do prazo e do recurso."])}
+</section>
+<section aria-labelledby="h-3"><h2 id="h-3">Como usar, em três passos</h2>
+<ol class="steps"><li><div><b>Escolha a cidade</b>Veja o que a fonte registra e como ela se compara a cidades do mesmo tamanho.</div></li>
+<li><div><b>Gere o pedido</b>Escolha quem pede e para quem enviar. Revise o texto e edite.</div></li>
+<li><div><b>Acompanhe</b>Guarde o protocolo. O órgão deve responder em até 20 dias, prorrogáveis por mais 10. Se negar ou não responder, é possível recorrer.</div></li></ol></section>
+<section aria-labelledby="h-rs"><h2 id="h-rs">O que fazer com a resposta</h2><ul class="nots"><li><b>Vereadora ou vereador:</b> leve à Câmara e à audiência pública. <span class='chk'>conferir instrumentos da Câmara</span></li><li><b>Jornalista:</b> use como documento da pauta e cite a data da resposta.</li><li><b>ONG ou conselho:</b> inclua no relatório e acompanhe os prazos.</li><li><b>Sem resposta no prazo:</b> é possível recorrer em até 10 dias (art. 15). A falta de resposta também é informação.</li></ul></section>
+<section aria-labelledby="h-bp"><h2 id="h-bp">Boas práticas</h2><ul class="nots"><li>Pergunte, não acuse. O texto é feito de perguntas.</li><li>Cite a fonte e o ano de cada número.</li><li>Ausência na base não prova ausência do serviço. O pedido serve para descobrir.</li><li>Revise o texto antes de enviar.</li></ul>
+<p style="margin-top:14px"><a class="btn full" href="#/cidade/0">Ver uma cidade de exemplo</a></p></section></div>`;
+}
+
+function metodo(){
+function d(t,b){return '<details class="m"><summary>'+t+'</summary><div>'+b+'</div></details>'}
+return '<div class="wrap"><h1 id="pg" tabindex="-1">Método, fontes e limites</h1>'+
+'<p class="lead">Cada número do site mostra de onde vem e de que ano é. Aqui está o que foi feito e o que não foi.</p>'+
+d("De onde vêm os dados","IBGE (MUNIC 2023, Censo 2022 e códigos dos municípios), Ministério da Justiça (10º Diagnóstico das unidades especializadas), Fórum Brasileiro de Segurança Pública (Retrato dos Feminicídios), Conselho Nacional de Justiça e a Lei 14.541/2023. A lista completa, com data de acesso, está na bibliografia do repositório.")+
+d("O que o site não afirma","Que delegacia da mulher reduz feminicídio, porque a pesquisa a respeito é dividida. Que uma cidade sem delegacia da mulher descumpre a lei, porque a lei não exige uma em cada município. Que uma cidade é segura ou perigosa. Nenhuma cidade é colocada em ranking.")+
+d("Limites dos dados","Quem responde à MUNIC é a prefeitura, e a delegacia da mulher é do Estado. O dado pode estar desatualizado. Um serviço pode estar em outra cidade e atender a região. Salas especializadas e atendimento por videoconferência nem sempre aparecem nas bases. Por isso o site fala em &quot;segundo a fonte&quot; e em &quot;sem informação&quot;, nunca em &quot;não tem&quot; como fato.")+
+d("Privacidade e rastros","O site não tem login, não usa cookies de rastreio, não faz requisições a serviços de terceiros e não envia o que você digita. A hospedagem pode registrar acessos técnicos, como o endereço de IP. O botão Sair rápido leva a outro site, mas não apaga o histórico do navegador. Para mais cuidado, use uma aba anônima.")+
+d("Projetos parecidos","O Painel Ligue 180, o mapa da AzMina e o MOPS mostram onde há serviços. Plataformas como a Ela Protegida recebem relatos de vítimas. A Rede Prometida mede a lacuna por porte de cidade, compara e entrega o pedido pronto ao órgão certo, sem coletar dado de vítima. Não conseguimos provar que nada igual exista.")+
+d("Como os números foram calculados","Percentuais por faixa de porte usam as cidades da faixa em cada estado e no país, conforme a MUNIC 2023 e o Censo 2022. O código e a metodologia completa estão no repositório.")+
+d("Uso de inteligência artificial","Este projeto foi planejado e desenvolvido com apoio do Claude, da Anthropic. Os textos do pedido são modelos fixos, revisados por pessoas, e não são gerados por IA no momento do uso.")+
+'</div>';
+}
+
+var dotCount=5;
+function setDots(n,animate){
+var g=document.getElementById("dots");if(!g)return;
+if(!g.children.length){var h="";for(var i=0;i<100;i++){h+='<span class="d" style="--i:'+i+'"></span>'}g.innerHTML=h}
+var ds=g.children,k;
+for(k=0;k<100;k++){ds[k].classList.remove("on")}
+var go=function(){for(var j=0;j<n;j++){ds[j].classList.add("on")}};
+if(animate){requestAnimationFrame(function(){requestAnimationFrame(go)})}else{go()}
+document.getElementById("big").innerHTML=n+'<span> de 100</span>';
+document.getElementById("dotcap").textContent="Em cada 100 "+DOTS[n]+", "+n+" têm delegacia da mulher.";
+}
+
+function bindHome(){
+setDots(5,true);
+document.getElementById("seg").addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;
+var bs=this.querySelectorAll("button");for(var i=0;i<bs.length;i++){bs[i].setAttribute("aria-pressed","false")}
+b.setAttribute("aria-pressed","true");setDots(parseInt(b.getAttribute("data-n"),10),true)});
+var q=document.getElementById("q"),ul=document.getElementById("sug");
+function upd(){var v=norm(q.value.trim());ul.innerHTML="";
+if(v.length<2){ul.hidden=true;return}
+var r=SEARCH.filter(function(x){return norm(x.nome).indexOf(v)>-1}).slice(0,6);
+if(!r.length){ul.innerHTML='<li><button type="button" disabled>Nenhuma cidade encontrada. Confira a grafia.</button></li>';ul.hidden=false;return}
+r.forEach(function(x){var li=document.createElement("li"),b=document.createElement("button");b.type="button";
+var a=document.createElement("span");a.textContent=x.nome;var u=document.createElement("span");u.className="uf";u.textContent=x.uf;
+b.appendChild(a);b.appendChild(u);
+b.addEventListener("click",function(){if(x.id===null){toast("No protótipo, só as cidades de exemplo abrem.")}else{location.hash="#/cidade/"+x.id}});
+li.appendChild(b);ul.appendChild(li)});ul.hidden=false}
+q.addEventListener("input",upd);
+q.addEventListener("keydown",function(e){if(e.key==="Enter"){var b=ul.querySelector("button:not([disabled])");if(b)b.click()}});
+}
+
+function bindCidade(c){
+document.getElementById("share").addEventListener("click",function(){
+var u=location.href;
+if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(u).then(function(){toast("Link copiado.")},function(){toast("Não foi possível copiar. Copie o endereço da barra do navegador.")})}else{toast("Copie o endereço da barra do navegador.")}});
+document.getElementById("csv").addEventListener("click",function(){
+var q=function(v){return '"'+String(v).replace(/"/g,'""')+'"'};
+var L=["cod_ibge,municipio,uf,servico,status,fonte"];
+ROWS.forEach(function(r){L.push([c.id,q(c.nome),c.uf,q(r[1]),q(CHIP[c.st[r[0]]][0]),q(c.fonte)].join(","))});
+var b=new Blob(["\ufeff"+L.join("\n")],{type:"text/csv;charset=utf-8"});
+var a=document.createElement("a");a.href=URL.createObjectURL(b);a.download="rede-prometida-"+c.nome.replace(/\s+/g,"-").toLowerCase()+".csv";document.body.appendChild(a);a.click();a.remove();toast("Planilha gerada no seu aparelho. Nada foi enviado.")});
+document.getElementById("ficha").addEventListener("click",function(){
+var s=c.nome+" ("+c.uf+")\n"+c.pop+" habitantes, "+c.popF+" mulheres (Censo 2022). Faixa: "+c.faixa+".\n\n";
+ROWS.forEach(function(r){s+=r[1]+": "+CHIP[c.st[r[0]]][0]+" ("+c.fonte+")\n"});
+s+="\nEntre as "+c.faixaUF+" em "+c.uf+", "+c.cmpUF+"% têm delegacia da mulher. No Brasil, "+c.cmpBR+"%.\n\nDados de exemplo. Em perigo, 190. Orientação, 180. Os dados podem estar desatualizados: ligue antes de ir.";
+document.getElementById("printout").textContent=s;window.print()});
+}
+
+function bindPedido(c){
+var role=document.getElementById("role"),dest=document.getElementById("dest"),txt=document.getElementById("txt"),why=document.getElementById("why");
+var WHY={ssp:"Delegacia da mulher e atendimento por agente feminina são do Estado.",pref:"Centro de referência, abrigo e patrulha municipal são da prefeitura.",tj:"Juizado e prazo de medida protetiva são do Tribunal de Justiça."};
+function fill(){txt.value=pedidoText(c,role.value,dest.value);why.textContent=WHY[dest.value]}
+fill();role.addEventListener("change",fill);dest.addEventListener("change",fill);
+document.getElementById("cp").addEventListener("click",function(){
+if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt.value).then(function(){toast("Texto copiado.")},function(){txt.select();toast("Selecione e copie o texto.")})}else{txt.select();toast("Selecione e copie o texto.")}});
+document.getElementById("ml").addEventListener("click",function(){
+var s=txt.value.split("\n")[0].replace("Assunto: ","");
+location.href="mailto:?subject="+encodeURIComponent(s)+"&body="+encodeURIComponent(txt.value)});
+document.getElementById("pr").addEventListener("click",function(){document.getElementById("printout").textContent=txt.value;window.print()});
+document.getElementById("wa").addEventListener("click",function(){
+window.open("https://wa.me/?text="+encodeURIComponent("Veja como está a rede de proteção à mulher na sua cidade e cobre respostas: [link do site]"),"_blank","noopener")});
+}
+
+function route(){
+var h=location.hash||"#/",p=h.replace(/^#\//,"").split("/"),cur=null;
+if(p[0]==="cidade"){cur=CITIES[parseInt(p[1],10)]||CITIES[0];app.innerHTML=cidade(cur.id);bindCidade(cur)}
+else if(p[0]==="pedido"){cur=CITIES[parseInt(p[1],10)]||CITIES[0];app.innerHTML=pedido(cur.id);bindPedido(cur)}
+else if(p[0]==="metodo"){app.innerHTML=metodo()}
+else if(p[0]==="quem-cobra"){app.innerHTML=quemCobra()}
+else if(p[0]==="caminho"){cur=CITIES[parseInt(p[1],10)]||CITIES[0];app.innerHTML=caminho(cur.id);document.getElementById("cs").addEventListener("change",function(){location.hash="#/caminho/"+this.value})}
+else{app.innerHTML=home();bindHome()}
+window.scrollTo(0,0);
+var t=document.getElementById("pg")||app;t.focus({preventScroll:true});
+}
+window.addEventListener("hashchange",route);
+route();
+
+document.getElementById("quick").addEventListener("click",function(){toast("No site real, este botão leva a um site neutro e não deixa a página no botão Voltar. Ele não apaga o histórico do navegador.")});
+var escN=0,escT=null;
+document.addEventListener("keydown",function(e){if(e.key==="Escape"){escN++;clearTimeout(escT);escT=setTimeout(function(){escN=0},900);if(escN>=3){escN=0;toast("No site real, Esc três vezes também sai rápido.")}}});
+</script>
+</body>
+</html>
