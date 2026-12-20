@@ -30,14 +30,16 @@ Observação datada (20/12/2026): o Painel da Rede de Atendimento do Ligue 180 �
 
 ## Como executar e testar
 
-Ainda não há pipeline nem site (M1 e M2). Para reproduzir o M0:
+Requisitos: Python 3.11 ou mais novo. O site (M2) ainda não existe; o M1 entrega o dataset.
 
 ```powershell
 python -m venv .venv
-.\.venv\Scripts\python.exe -m pip install pandas openpyxl pytest
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe -m pipeline.build
+.\.venv\Scripts\python.exe -m pytest
 ```
 
-Os arquivos de `data/raw` e as fontes estão descritos em `docs/fontes.md`.
+`pipeline.build` baixa as fontes para `data/raw` (fora do Git, ver `pipeline/download.py` e `docs/fontes.md`) e gera `site/data` (índice, um JSON por UF, resumo, vitrine e `csv/municipios.csv`). As colunas do CSV estão em `docs/metodologia.md`.
 
 ## Configuração e variáveis de ambiente
 

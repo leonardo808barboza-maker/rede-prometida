@@ -94,7 +94,9 @@ Cruzamento feito: MUNIC 2023 (Segurança Pública e Política para Mulheres) com
 
 | Cidade | Porte (Censo 2022) | Habitantes | Mulheres | MUNIC delegacia da mulher | Abrigo ou acolhimento | CEAM ou NIAM | Mais próxima que consta | Mesma faixa na UF | Mesma faixa no Brasil |
 |---|---|---|---|---|---|---|---|---|---|
-| Parazinho (RN), 2408805 | até 20 mil | 4.801 | 2.420 | traço (não há delegacia de polícia civil) | Não | Não | Ceará-Mirim (RN), 65,6 km | 0,0% de 140 | 0,6% de 3.860 |
+| Lavras do Sul (RS), 4311502 | até 20 mil (7.157 hab., até 10 mil) | 7.157 | 3.610 | Não | Não | Não | Bagé (RS), 61,4 km | 1,5% de 390 | 0,6% de 3.861 |
+
+(Atualização de 20/12/2026, M1: Parazinho (RN) saiu das vitrine porque o valor da delegacia da mulher é traço, que o site mostra como "Sem informação". Ele continua nos testes como caso do traço. Lavras do Sul entrou no lugar, com resposta explícita "Não" na fonte. As distâncias são "cerca de X km em linha reta entre pontos de referência dos municípios".)
 | Ivinhema (MS), 5004700 | 20 a 50 mil | 27.821 | 13.908 | Não | Não | Não | Nova Andradina (MS), 49,4 km | 34,6% de 26 | 10,2% de 1.053 |
 | Camocim (CE), 2302602 | 50 a 100 mil | 62.326 | 32.025 | Não | Não | Sim | Parnaíba (PI), 102,3 km | 13,8% de 29 | 44,7% de 338 |
 | Nova Friburgo (RJ), 3303401 | 100 a 500 mil | 189.939 | 99.153 | Sim | Não | Sim | não se aplica | 41,7% de 24 | 82,7% de 278 |

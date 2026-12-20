@@ -1,4 +1,4 @@
-# Metodologia (versão do M0, cresce a cada marco)
+﻿# Metodologia (versão do M0, cresce a cada marco)
 
 ## O que o projeto mostra e o que não mostra
 
@@ -16,8 +16,19 @@ Coluna de origem: `MSEG168`, "Delegacia especializada no Atendimento à Mulher",
 |---|---|---|
 | Sim | Tem (segundo a fonte) | "Segundo a prefeitura, em 2023, o município tem delegacia da mulher" |
 | Não | Não há segundo a fonte | "Segundo a prefeitura, em 2023, o município não tem delegacia da mulher" |
-| traço | Não há segundo a fonte, com nota | A pergunta foi pulada porque a prefeitura respondeu que o município não tem nenhuma das delegacias listadas (`MSEG1611`). Inferência pelo padrão de salto, a confirmar |
+| traço | **Sem informação**, com nota visível | Ver "O traço em MSEG168" abaixo |
 | Não informou | Sem informação | "A fonte oficial não traz informação" |
+
+### O traço em MSEG168 (decisão de 20/12/2026)
+
+Regra definida pelo autor do projeto: se a fonte definir o traço como "não" ou como "não se aplica porque a pergunta anterior foi não", mostrar "Não há segundo a fonte"; se a definição for outra ou não existir, mostrar "Sem informação".
+
+- **O que a fonte define:** nada. Em `Base_MUNIC_2023.xlsx`, aba "Dicionário" (1.466 linhas), busquei por "não se aplica", "sinal convencional", "legenda", "salto", "quando a resposta" e "se a resposta" e não há nenhuma ocorrência. Nem o dicionário nem a base trazem legenda para o traço. Não achei nota técnica do IBGE que o defina.
+- **Onde está a pergunta:** a mesma aba, linhas 703 a 714: linha 703 "Existe no município:", linha 704 `MSEG161` Delegacia de Polícia Civil, linha 711 `MSEG168` Delegacia especializada no Atendimento à Mulher, linha 714 `MSEG1611` "Nenhuma das citadas". É uma lista de marcação, e não uma pergunta que se pula por resposta "não" anterior.
+- **O que os dados mostram:** os 1.331 traços de `MSEG168` coincidem exatamente com os 1.331 municípios que marcaram "Nenhuma das citadas" (`MSEG1611` igual a Sim), e nesses municípios todas as linhas `MSEG161` a `MSEG1610` são traço. Isso é um padrão observado, não uma definição do IBGE.
+- **Decisão:** como a definição não existe na fonte, vale a regra da segunda hipótese: "Sem informação". A nota exibida na cidade diz que a prefeitura marcou "Nenhuma das citadas" e que o dicionário não define o traço. O caso que valeu foi o de **definição inexistente**.
+- **Traços por faixa de porte da própria MUNIC (`Faixa_pop`):** até 5.000 habitantes: 727. De 5.001 a 10.000: 426. De 10.001 a 20.000: 171. De 20.001 a 50.000: 7. Acima de 50.000: 0. Total: 1.331.
+- **Efeito:** nesses 1.331 municípios o site não classifica a delegacia da mulher como "Não há". Eles aparecem como "Sem informação", e o cartão de delegacia mais próxima continua sendo calculado. Se o IBGE esclarecer o traço, a mudança é de uma linha em `pipeline/build.py` (função `classificar`).
 
 Nunca se escreve "não tem" como fato. Ausência na base não prova ausência do serviço: um serviço pode estar em outro município e atender a região, e salas especializadas ou videoconferência não aparecem nas bases nacionais por município.
 
@@ -30,13 +41,48 @@ Nunca se escreve "não tem" como fato. Ausência na base não prova ausência do
 
 ## População e porte
 
-População e população feminina do Censo 2022 (SIDRA 9514). A coluna `PopMun` da MUNIC difere do Censo em 141 municípios e não é usada. Faixas de porte: até 20 mil, 20 a 50 mil, 50 a 100 mil, 100 a 500 mil, mais de 500 mil (sobre a população do Censo 2022). Taxas em cidades pequenas são instáveis e não há ranking.
+População e população feminina do Censo 2022 (SIDRA 9514). A coluna `PopMun` da MUNIC não é usada: ela difere do total do Censo 2022 em **141 dos 5.570 municípios** (a MUNIC usa outra referência de população; exemplos: São Miguel do Guaporé, RO, 20.746 na MUNIC contra 21.635 no Censo; Abel Figueiredo, PA, 7.030 contra 6.136). Nos outros 5.429 os valores coincidem. A diferença muda o porte de poucos municípios que ficam perto de um limite de faixa. Faixas de porte, com limite superior inclusivo como na MUNIC: até 20 mil, 20 a 50 mil, 50 a 100 mil, 100 a 500 mil, mais de 500 mil (sobre a população do Censo 2022). Taxas em cidades pequenas são instáveis e não há ranking.
 
 ## Delegacia da mulher mais próxima
 
-Para cada município que não consta com delegacia da mulher, o município mais próximo que consta (`MSEG168` igual a Sim), pela distância em linha reta (fórmula de haversine, raio 6.371,0088 km) entre as coordenadas dos municípios. É um fato de cobrança, não uma rota: "não é o trajeto, ligue antes". Limite: as coordenadas vêm de repositório aberto que não documenta se são da sede ou do centroide.
+Para cada município que não consta com delegacia da mulher, o município mais próximo que consta (`MSEG168` igual a Sim), pela distância em linha reta (fórmula de haversine, raio 6.371,0088 km) entre as coordenadas dos municípios. É um fato de cobrança, não uma rota: "não é o trajeto, ligue antes".
 
-Resultado preliminar do M0: mediana de 39,0 km entre municípios até 100 mil habitantes que não constam com delegacia da mulher.
+**Texto no site e no pedido:** "cerca de X km em linha reta entre pontos de referência dos municípios". Não se escreve "entre as sedes", porque o repositório de coordenadas (kelvins/Municipios-Brasileiros) não documenta se o ponto é a sede ou o centroide. Quando isso for confirmado, o texto pode mudar.
+
+Resultado (M1): mediana de 39,0 km entre os 4.970 municípios até 100 mil habitantes que não constam com delegacia da mulher (inclui os de traço). Por porte: até 20 mil 39,0 km; 20 a 50 mil 40,4; 50 a 100 mil 33,4; 100 a 500 mil 12,5; mais de 500 mil 6,2 (ver `site/data/resumo.json`). Número do pitch só depois de revisado.
+
+## Reproduzir
+
+```powershell
+python -m pip install -r requirements.txt
+python -m pipeline.build      # baixa as fontes para data/raw (pipeline/download.py) e gera site/data
+python -m pytest
+```
+
+`data/raw` fica fora do Git. `pipeline/download.py` baixa a MUNIC 2023 da URL oficial do IBGE, o Censo 2022 da API SIDRA e as coordenadas do repositório kelvins.
+
+## Colunas de `site/data/csv/municipios.csv`
+
+| Coluna | Significado |
+|---|---|
+| `cod_ibge` | Código IBGE do município, 7 dígitos |
+| `municipio`, `uf` | Nome e sigla da UF |
+| `pop_total_censo2022`, `pop_feminina_censo2022` | Censo 2022, SIDRA 9514 |
+| `faixa_porte` | Faixa de porte pelo Censo 2022 |
+| `delegacia_mulher` | `tem`, `nao_ha` ou `sem_info` (segundo a MUNIC 2023, `MSEG168`). `nao_ha` quer dizer "não há, segundo a fonte", nunca "não existe" |
+| `delegacia_mulher_valor_munic` | Valor original da MUNIC: Sim, Não, Não informou ou traço |
+| `casa_abrigo_ou_acolhimento` | `MPPM20` |
+| `centro_referencia_ceam_niam` | `MPPM24a1` |
+| `patrulha_maria_da_penha`, `juizado_especializado` | Sempre `sem_info`: a MUNIC 2023 não pergunta |
+| `servicos_com_informacao_de_3` | Selo de cobertura: quantos dos 3 serviços que a fonte pergunta têm resposta |
+| `mais_proxima_*` | Município mais próximo que consta com delegacia da mulher, e `mais_proxima_km_linha_reta` entre pontos de referência dos municípios |
+| `pct_mesma_faixa_na_uf_com_delegacia`, `n_municipios_mesma_faixa_na_uf`, `pct_mesma_faixa_no_brasil_com_delegacia` | Comparação por porte. O denominador inclui os municípios `sem_info` |
+| `latitude`, `longitude` | Coordenadas do repositório kelvins |
+| `fonte_rede`, `ano_fonte_rede`, `fonte_populacao` | Fonte e ano |
+
+## Cidades vitrine
+
+Lavras do Sul (RS), Ivinhema (MS), Camocim (CE), Nova Friburgo (RJ) e Porto Alegre (RS), uma por porte. Valores conferidos contra a planilha original e fixados em `tests/test_pipeline.py`. A conferência compara o pipeline com a célula da fonte; não prova que o serviço exista hoje.
 
 ## Comparação por porte
 
@@ -54,3 +100,4 @@ Percentual de municípios da mesma faixa de porte que constam com delegacia da m
 ## Uso de inteligência artificial
 
 O projeto foi planejado e desenvolvido com apoio do Claude (Anthropic). O site não usa IA: o pedido de informação é um modelo fixo.
+

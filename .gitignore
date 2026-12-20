@@ -6,4 +6,5 @@ PRIMEIRO-PROMPT.md
 __pycache__/
 *.pyc
 .DS_Store
-data/raw/Base_MUNIC_2023.xlsx
+data/raw/
+
