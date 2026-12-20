@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#1E1B2E">
+<meta name="description" content="De onde vêm os dados da Rede Prometida, como os números foram calculados e quais são os limites.">
+<title>Método, fontes e limites | Rede Prometida</title>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<noscript><div class="noscript"><b>Este site precisa de JavaScript.</b> Em perigo agora, ligue <a href="tel:190">190</a>. Para orientação, <a href="tel:180">Ligue 180</a>.</div></noscript>
+<a class="skip" href="#app">Ir para o conteúdo</a>
+<main id="app" tabindex="-1" class="noprint">
+<div class="wrap"><a class="crumb" href="index.html">Voltar ao início</a><h1 id="pg" tabindex="-1">Método, fontes e limites</h1>
+<p class="lead">Cada número do site mostra de onde vem e de que ano é. Aqui está o que foi feito e o que não foi.</p>
+<details class="m"><summary>De onde vêm os dados</summary><div>IBGE (MUNIC 2023, respondida pelas prefeituras, e Censo 2022, tabela 9514 do SIDRA), Ministério da Justiça (10º Diagnóstico das unidades especializadas), Fórum Brasileiro de Segurança Pública (Retrato dos Feminicídios), Conselho Nacional de Justiça, Ministério das Mulheres (guia do Ligue 180) e a Lei 14.541/2023. A lista completa, com data de acesso, está em <code>docs/fontes.md</code> no repositório. Os números nacionais da página inicial foram lidos em fontes secundárias e ainda serão conferidos na fonte primária.</div></details>
+<details class="m"><summary>Como lemos cada serviço</summary><div>"Tem (segundo a fonte)" quando a prefeitura respondeu Sim. "Não há segundo a fonte" quando respondeu Não. "Sem informação" quando não respondeu, quando a MUNIC não pergunta, e nos 1.331 municípios em que a MUNIC traz um traço no lugar da resposta sobre delegacia da mulher. Nesses municípios a prefeitura marcou "Nenhuma das citadas" na lista de delegacias, e o dicionário do IBGE não define o traço, por isso o site não o trata como "não". Patrulha Maria da Penha e juizado especializado não constam na MUNIC 2023 e aparecem sempre como "Sem informação". O site nunca escreve "não tem" como fato.</div></details>
+<details class="m"><summary>Como os números foram calculados</summary><div>Porte pela população do Censo 2022: até 20 mil, 20 a 50 mil, 50 a 100 mil, 100 a 500 mil e mais de 500 mil. O percentual de "cidades do mesmo tamanho com delegacia da mulher" usa só as cidades da faixa que têm informação na fonte (Tem ou Não há), e o site mostra o n de cada conta. Se as cidades sem informação contassem como "não há", o percentual das cidades com até 100 mil habitantes seria 5,4% em vez de 7,2%. A MUNIC usa uma população diferente do Censo em 141 municípios, e o site usa o Censo.</div></details>
+<details class="m"><summary>Delegacia da mulher mais próxima</summary><div>É o município mais próximo que consta com delegacia da mulher na fonte, pela distância em linha reta entre pontos de referência dos municípios (fórmula de haversine). Não é o trajeto e não é rota. As coordenadas vêm de repositório aberto que não informa se o ponto é a sede ou o centro do município. Ligue antes de ir.</div></details>
+<details class="m"><summary>O que o site não afirma</summary><div>Que delegacia da mulher reduz feminicídio, porque a pesquisa a respeito é dividida. Que uma cidade sem delegacia da mulher descumpre a lei, porque a lei não exige uma em cada município. Que uma cidade é segura ou perigosa. Nenhuma cidade é colocada em ranking.</div></details>
+<details class="m"><summary>Limites dos dados</summary><div>Quem responde à MUNIC é a prefeitura, e a delegacia da mulher é do Estado. O dado é de 2023 e pode estar desatualizado. Um serviço pode estar em outra cidade e atender a região. Salas especializadas e atendimento por videoconferência nem sempre aparecem nas bases. Taxas em cidades pequenas são instáveis. Por isso o site fala em "segundo a fonte" e em "sem informação". A conferência feita à mão compara o site com a planilha original, e não prova que o serviço funcione hoje.</div></details>
+<details class="m"><summary>Privacidade e rastros</summary><div>O site não tem login, não usa cookies de rastreio, não faz requisições a serviços de terceiros e não envia o que você digita. A hospedagem pode registrar acessos técnicos, como o endereço de IP. O botão Sair rápido leva a outro site, mas não apaga o histórico do navegador. Para mais cuidado, use uma aba anônima.</div></details>
+<details class="m"><summary>Projetos parecidos</summary><div>O Painel Ligue 180, o mapa das delegacias da AzMina e o MOPS mostram onde há serviços. Plataformas como a Ela Protegida recebem relatos de vítimas. A Rede Prometida mede a lacuna por porte de cidade, compara e entrega o pedido pronto ao órgão certo, sem coletar dado de vítima.</div></details>
+<details class="m"><summary>Dados abertos</summary><div><a href="data/csv/municipios.csv" download>CSV nacional com os 5.570 municípios</a>. As colunas estão descritas em <code>docs/metodologia.md</code> no repositório.</div></details>
+<details class="m"><summary>Uso de inteligência artificial</summary><div>Este projeto foi planejado e desenvolvido com apoio do Claude, da Anthropic. Os textos do pedido são modelos fixos, revisados por pessoas, e não são gerados por IA no momento do uso.</div></details>
+</div></main>
+<script src="assets/common.js"></script>
+<script>document.addEventListener("DOMContentLoaded", function () { document.getElementById("pg").focus({ preventScroll: true }); });</script>
+</body>
+</html>

@@ -60,3 +60,15 @@ pipeline/  site/  tests/   (M1 a M3)
 ## Limita√ß√µes e pr√≥ximos passos
 
 Dados da MUNIC 2023 (respondida pelas prefeituras). S√≥ delegacia f√≠sica por munic√≠pio. Ver `docs/metodologia.md`.
+
+## Site (M2)
+
+Site est·tico em `site/` (HTML, CSS e JS puro, sem build, caminhos relativos). Para ver local, sirva a pasta `site` (o navegador n„o carrega os JSON por `file://`):
+
+```powershell
+.\.venv\Scripts\python.exe -m http.server 8765 --directory site
+```
+
+P·ginas: `index.html`, `cidade.html?c=CODIGO_IBGE`, `caminho.html`, `quem-cobra.html`, `metodologia.html`. O pedido (`oficio.html`) È o M3.
+
+Rede: conferido na aba Network em 20/12/2026 (localhost): sÛ arquivos do prÛprio site (CSS, JS e JSON de `site/data`), nenhuma requisiÁ„o a terceiros. O bot„o "Sair r·pido" apenas navega para um site neutro quando clicado.

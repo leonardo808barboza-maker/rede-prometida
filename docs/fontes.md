@@ -41,3 +41,8 @@ Cada fonte tem tÃ­tulo, instituiÃ§Ã£o, URL, data de acesso e o que foi usado. A 
 ## Ainda a obter na fonte primÃ¡ria (nÃºmeros do plano lidos em imprensa)
 
 FBSP, Retrato dos FeminicÃ­dios (50%, 41%, 5%, 3%, 27,1%, 81%, 98%, taxas 1,7, 1,2 e 1,1, 1.568 feminicÃ­dios); CNJ (945 mil e 619 mil, 90% em 48h, 53% no mesmo dia); Caderno do MJSP sobre as DEAMs; Cartilha das mulheres do CNJ. Nenhum desses nÃºmeros entra no site antes de conferido no original.
+
+## Observações do M2 (20/12/2026)
+
+- Números nacionais da página inicial (FBSP, CNJ, MJSP) seguem o protótipo e foram lidos em imprensa ou relatório secundário: conferir na fonte primária antes da entrega.
+- O Caminho (`caminho.html`) usa só o que o Guia prático do Ligue 180 (Ministério das Mulheres) sustenta: 190, 180, WhatsApp +55 (61) 99610-0180, delegacia da mulher ou comum, boletim de ocorrência, medida protetiva e prazo de 48 horas. Passos sem fonte oficial do protótipo ("o que dizer", "o que guardar") foram retirados.
