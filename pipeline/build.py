@@ -115,16 +115,29 @@ def calcular_proximas(df: pd.DataFrame) -> pd.DataFrame:
 
 
 def calcular_comparacao(df: pd.DataFrame) -> pd.DataFrame:
+    """Percentual de cidades da mesma faixa com delegacia da mulher.
+
+    Denominador: só as cidades com informação na fonte (tem ou nao_ha). As sem_info
+    ficam fora da conta, para não tratar "sem informação" como "não há".
+    """
     df = df.copy()
-    df["_tem"] = (df["st_delegacia"] == "tem").astype(int)
-    br = df.groupby("faixa")["_tem"].agg(["sum", "count"])
-    uf = df.groupby(["UF", "faixa"])["_tem"].agg(["sum", "count"])
-    df["n_br"] = df["faixa"].map(br["count"])
-    df["pct_br"] = (100 * df["faixa"].map(br["sum"]) / df["n_br"]).round(1)
+    ci = df[df["st_delegacia"] != "sem_info"].assign(_tem=lambda x: (x["st_delegacia"] == "tem").astype(int))
+    br = ci.groupby("faixa")["_tem"].agg(["sum", "count"])
+    uf = ci.groupby(["UF", "faixa"])["_tem"].agg(["sum", "count"])
+    tot_uf = df.groupby(["UF", "faixa"]).size()
+    tot_br = df.groupby("faixa").size()
     chaves = list(zip(df["UF"], df["faixa"]))
-    df["n_uf"] = [int(uf.loc[k, "count"]) for k in chaves]
-    df["pct_uf"] = [round(100 * uf.loc[k, "sum"] / uf.loc[k, "count"], 1) for k in chaves]
-    return df.drop(columns="_tem")
+
+    def pct(s, n):
+        return round(100 * s / n, 1) if n else None
+
+    df["n_br"] = df["faixa"].map(br["count"]).astype(int)
+    df["n_br_total"] = df["faixa"].map(tot_br).astype(int)
+    df["pct_br"] = [pct(br.loc[f, "sum"], br.loc[f, "count"]) for f in df["faixa"]]
+    df["n_uf"] = [int(uf.loc[k, "count"]) if k in uf.index else 0 for k in chaves]
+    df["n_uf_total"] = [int(tot_uf.loc[k]) for k in chaves]
+    df["pct_uf"] = [pct(uf.loc[k, "sum"], uf.loc[k, "count"]) if k in uf.index else None for k in chaves]
+    return df
 
 
 # ---------- saída ----------
@@ -159,33 +172,34 @@ def registro(r) -> dict:
         "cobertura": {"com_informacao": com_info, "de": len(SERVICOS_NA_FONTE)},
         "mais_proxima": prox,
         "comparacao": {
-            "pct_uf_porte": float(r.pct_uf), "n_cidades_porte_uf": int(r.n_uf),
-            "pct_brasil_porte": float(r.pct_br), "n_cidades_porte_brasil": int(r.n_br),
+            "denominador": "cidades da mesma faixa com informação na fonte (tem ou não há)",
+            "pct_uf_porte": None if pd.isna(r.pct_uf) else float(r.pct_uf),
+            "n_cidades_porte_uf": int(r.n_uf), "n_total_porte_uf": int(r.n_uf_total),
+            "pct_brasil_porte": float(r.pct_br),
+            "n_cidades_porte_brasil": int(r.n_br), "n_total_porte_brasil": int(r.n_br_total),
         },
     }
 
 
 def resumo(df: pd.DataFrame) -> dict:
-    por_faixa = []
-    for chave, rotulo, _ in config.FAIXAS:
-        g = df[df["faixa"] == chave]
-        sem = g[g["st_delegacia"] != "tem"]
-        por_faixa.append({
-            "faixa": chave, "rotulo": rotulo, "n_municipios": int(len(g)),
-            "com_delegacia_mulher": int((g["st_delegacia"] == "tem").sum()),
-            "pct_com_delegacia_mulher": round(100 * (g["st_delegacia"] == "tem").mean(), 1),
-            "mediana_km_ate_a_mais_proxima": None if sem.empty else round(float(sem["prox_km"].median()), 1),
-        })
+    def bloco(g):
+        tem, nao, sem = (int((g["st_delegacia"] == s).sum()) for s in ("tem", "nao_ha", "sem_info"))
+        sem_del = g[g["st_delegacia"] != "tem"]
+        return {
+            "n_municipios": int(len(g)), "tem": tem, "nao_ha": nao, "sem_info": sem,
+            "n_com_informacao": tem + nao,
+            "pct_com_delegacia_mulher": round(100 * tem / (tem + nao), 1) if tem + nao else None,
+            "pct_se_sem_info_contasse_como_nao_ha": round(100 * tem / len(g), 1),
+            "mediana_km_ate_a_mais_proxima": None if sem_del.empty else round(float(sem_del["prox_km"].median()), 1),
+        }
+
+    por_faixa = [{"faixa": c, "rotulo": r, **bloco(df[df["faixa"] == c])} for c, r, _ in config.FAIXAS]
     ate_100 = df[df["pop_total"] <= 100_000]
-    sem_100 = ate_100[ate_100["st_delegacia"] != "tem"]
     return {
         "n_municipios": int(len(df)),
         "pop_fem_brasil": int(df["pop_fem"].sum()),
-        "ate_100_mil": {
-            "n_municipios": int(len(ate_100)),
-            "pct_com_delegacia_mulher": round(100 * (ate_100["st_delegacia"] == "tem").mean(), 1),
-            "mediana_km_ate_a_mais_proxima": round(float(sem_100["prox_km"].median()), 1),
-        },
+        "denominador_percentuais": "somente municípios com informação na fonte (tem ou não há); sem informação fica fora",
+        "ate_100_mil": bloco(ate_100),
         "traco_mseg168_por_faixa": {k: int(v) for k, v in df[df["traco"]].groupby("faixa").size().items()},
         "por_faixa": por_faixa,
         "fontes": {
@@ -203,7 +217,7 @@ COLUNAS_CSV = [
     "centro_referencia_ceam_niam", "patrulha_maria_da_penha", "juizado_especializado",
     "servicos_com_informacao_de_3", "mais_proxima_cod_ibge", "mais_proxima_municipio",
     "mais_proxima_uf", "mais_proxima_km_linha_reta", "pct_mesma_faixa_na_uf_com_delegacia",
-    "n_municipios_mesma_faixa_na_uf", "pct_mesma_faixa_no_brasil_com_delegacia",
+    "n_com_informacao_mesma_faixa_na_uf", "pct_mesma_faixa_no_brasil_com_delegacia",
     "latitude", "longitude", "fonte_rede", "ano_fonte_rede", "fonte_populacao",
 ]
 
@@ -221,7 +235,7 @@ def gerar_csv(df: pd.DataFrame) -> pd.DataFrame:
             + (df["st_centro"] != "sem_info").astype(int)),
         "mais_proxima_cod_ibge": df["prox_cod"].astype("Int64"), "mais_proxima_municipio": df["prox_nome"],
         "mais_proxima_uf": df["prox_uf"], "mais_proxima_km_linha_reta": df["prox_km"],
-        "pct_mesma_faixa_na_uf_com_delegacia": df["pct_uf"], "n_municipios_mesma_faixa_na_uf": df["n_uf"],
+        "pct_mesma_faixa_na_uf_com_delegacia": df["pct_uf"], "n_com_informacao_mesma_faixa_na_uf": df["n_uf"],
         "pct_mesma_faixa_no_brasil_com_delegacia": df["pct_br"],
         "latitude": df["lat"], "longitude": df["lon"],
         "fonte_rede": config.FONTE_REDE, "ano_fonte_rede": config.ANO_FONTE,

@@ -156,10 +156,15 @@ def test_vitrine_json_lista_as_cinco(saida):
 def test_comparacao_por_faixa(saida):
     pasta, df = saida
     r = carregar_municipio(pasta, 2302602)  # Camocim: 50 a 100 mil no CE
-    assert r["comparacao"]["n_cidades_porte_uf"] == int(((df["UF"] == "CE") & (df["faixa"] == "50k_100k")).sum())
+    assert r["comparacao"]["n_total_porte_uf"] == int(((df["UF"] == "CE") & (df["faixa"] == "50k_100k")).sum())
     assert r["comparacao"]["pct_brasil_porte"] == 44.7
     resumo = json.loads((pasta / "resumo.json").read_text(encoding="utf-8"))
-    assert resumo["ate_100_mil"]["pct_com_delegacia_mulher"] == 5.4
+    a = resumo["ate_100_mil"]
+    # denominador: só cidades com informação na fonte; sem informação fica fora
+    assert a["n_com_informacao"] == a["tem"] + a["nao_ha"] == 3915
+    assert a["pct_com_delegacia_mulher"] == 7.2
+    assert a["pct_se_sem_info_contasse_como_nao_ha"] == 5.4
+    assert a["tem"] + a["nao_ha"] + a["sem_info"] == a["n_municipios"] == 5251
 
 
 def test_indice_e_arquivos_por_uf(saida):

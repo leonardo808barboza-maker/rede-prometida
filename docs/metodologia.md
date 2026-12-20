@@ -51,6 +51,21 @@ Para cada município que não consta com delegacia da mulher, o município mais 
 
 Resultado (M1): mediana de 39,0 km entre os 4.970 municípios até 100 mil habitantes que não constam com delegacia da mulher (inclui os de traço). Por porte: até 20 mil 39,0 km; 20 a 50 mil 40,4; 50 a 100 mil 33,4; 100 a 500 mil 12,5; mais de 500 mil 6,2 (ver `site/data/resumo.json`). Número do pitch só depois de revisado.
 
+## Comparação por porte: denominador (decisão de 20/12/2026)
+
+Os percentuais de "cidades da mesma faixa com delegacia da mulher" usam como denominador **só as cidades com informação na fonte** (Tem ou Não há). "Sem informação" fica fora da conta e o n de cada faixa é mostrado no site, em duas cifras: com informação e total. Motivo: contar "sem informação" como "não há" seria tratar ausência de dado como ausência de serviço.
+
+| Faixa | Municípios | Tem | Não há | Sem informação | n com informação | % com delegacia (só com informação) | % se sem informação contasse como "não há" |
+|---|---|---|---|---|---|---|---|
+| até 20 mil | 3.861 | 23 | 2.513 | 1.325 | 2.536 | 0,9% | 0,6% |
+| 20 a 50 mil | 1.052 | 107 | 934 | 11 | 1.041 | 10,3% | 10,2% |
+| 50 a 100 mil | 338 | 151 | 187 | 0 | 338 | 44,7% | 44,7% |
+| 100 a 500 mil | 278 | 230 | 48 | 0 | 278 | 82,7% | 82,7% |
+| mais de 500 mil | 41 | 40 | 0 | 1 | 40 | 100,0% | 97,6% |
+| até 100 mil (soma) | 5.251 | 281 | 3.634 | 1.336 | 3.915 | 7,2% | 5,4% |
+
+**Comparação com o FBSP** (5% das cidades de até 100 mil habitantes com delegacia da mulher, lido em imprensa, fonte primária ainda a conferir): com "sem informação" contado no total, 5,4%, que bate com o 5%. Com o denominador desta seção, 7,2%, que **diverge** do 5%. A diferença vem dos 1.336 municípios sem informação (1.331 de traço), que são cidades muito pequenas que declararam não ter delegacia nenhuma; tirá-los do denominador infla o percentual. Por isso o site mostra as duas cifras e o n, e nenhuma delas é ranking.
+
 ## Reproduzir
 
 ```powershell
