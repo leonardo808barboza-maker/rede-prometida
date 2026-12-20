@@ -116,3 +116,17 @@ Percentual de municípios da mesma faixa de porte que constam com delegacia da m
 
 O projeto foi planejado e desenvolvido com apoio do Claude (Anthropic). O site não usa IA: o pedido de informação é um modelo fixo.
 
+
+## O pedido de informação (M3)
+
+`site/oficio.html?c=CODIGO_IBGE` gera, no navegador, um **modelo fixo** de pedido de acesso à informação (Lei 12.527/2011), sem IA e sem enviar nada a servidor. Estrutura: assunto, destinatário, papel de quem pede, contexto com os números do município (população e população feminina do Censo 2022, o que a MUNIC 2023 registra, "cerca de X km em linha reta entre pontos de referência dos municípios" até a delegacia da mulher mais próxima que consta, comparação por porte com n), perguntas, solicitações, prazo do art. 11, aviso de dados possivelmente defasados. O topo diz qual instrumento é (pedido de acesso à informação, e não ofício, requerimento de vereador ou ouvidoria) e manda conferir o destinatário.
+
+**Regra de competência (destinatário):**
+
+| Assunto | Destinatário | Base |
+|---|---|---|
+| Delegacia da mulher, agente feminina, horário e canal de ocorrência | Secretaria de Segurança Pública do Estado e Delegacia-Geral da Polícia Civil | Delegacia é equipamento estadual |
+| Centro de referência, casa-abrigo, patrulha municipal | Prefeitura (Secretaria da Mulher ou de Assistência Social) | Serviços municipais |
+| Juizado ou vara especializada, prazo de medida protetiva | Tribunal de Justiça do Estado (no DF, TJDFT) | Poder Judiciário |
+
+Dúvida de direcionamento (serviço dividido entre Estado e prefeitura): o texto manda "confira o destinatário antes de enviar". Esta regra ainda não foi validada por pessoa da área (policial ou jurista). O pedido nunca pede só uma delegacia nova: pergunta por agente feminina e sala reservada, sala com videoconferência, capacitação e atendimento regional. Canal de protocolo: o site manda procurar "Acesso à Informação", "e-SIC" ou "Fala.BR" no site do órgão (art. 45 permite regras próprias), sem inventar URL.

@@ -1,4 +1,4 @@
-# Rede Prometida
+ï»¿# Rede Prometida
 
 **Hackathon de Natal Papo de Dev RJ, 2026**  
 **Tema:** SeguranÃ§a PÃºblica  
@@ -63,12 +63,13 @@ Dados da MUNIC 2023 (respondida pelas prefeituras). SÃ³ delegacia fÃ­sica por mu
 
 ## Site (M2)
 
-Site estático em `site/` (HTML, CSS e JS puro, sem build, caminhos relativos). Para ver local, sirva a pasta `site` (o navegador não carrega os JSON por `file://`):
+Site estï¿½tico em `site/` (HTML, CSS e JS puro, sem build, caminhos relativos). Para ver local, sirva a pasta `site` (o navegador nï¿½o carrega os JSON por `file://`):
 
 ```powershell
 .\.venv\Scripts\python.exe -m http.server 8765 --directory site
 ```
 
-Páginas: `index.html`, `cidade.html?c=CODIGO_IBGE`, `caminho.html`, `quem-cobra.html`, `metodologia.html`. O pedido (`oficio.html`) é o M3.
+Pï¿½ginas: `index.html`, `cidade.html?c=CODIGO_IBGE`, `caminho.html`, `quem-cobra.html`, `metodologia.html`. O pedido (`oficio.html`) ï¿½ o M3.
 
-Rede: conferido na aba Network em 20/12/2026 (localhost): só arquivos do próprio site (CSS, JS e JSON de `site/data`), nenhuma requisição a terceiros. O botão "Sair rápido" apenas navega para um site neutro quando clicado.
+Rede: conferido na aba Network em 20/12/2026 (localhost): sï¿½ arquivos do prï¿½prio site (CSS, JS e JSON de `site/data`), nenhuma requisiï¿½ï¿½o a terceiros. O botï¿½o "Sair rï¿½pido" apenas navega para um site neutro quando clicado.
+

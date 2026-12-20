@@ -46,3 +46,9 @@ FBSP, Retrato dos FeminicÃ­dios (50%, 41%, 5%, 3%, 27,1%, 81%, 98%, taxas 1,7, 1
 
 - Números nacionais da página inicial (FBSP, CNJ, MJSP) seguem o protótipo e foram lidos em imprensa ou relatório secundário: conferir na fonte primária antes da entrega.
 - O Caminho (`caminho.html`) usa só o que o Guia prático do Ligue 180 (Ministério das Mulheres) sustenta: 190, 180, WhatsApp +55 (61) 99610-0180, delegacia da mulher ou comum, boletim de ocorrência, medida protetiva e prazo de 48 horas. Passos sem fonte oficial do protótipo ("o que dizer", "o que guardar") foram retirados.
+
+## Observações do M3 (20/12/2026)
+
+- Prazos e recurso do pedido: Lei 12.527/2011, art. 11 (20 dias, prorrogáveis por mais 10), art. 15 (recurso em 10 dias) e art. 45 (regras próprias de estados e municípios), conferidos no texto da lei em 20/12/2026.
+- Atendimento por agente feminina onde não há delegacia da mulher e funcionamento 24 horas: Lei 14.541/2023.
+- Afirmações sobre Salas DDM de São Paulo e Plantão Digital de Minas não foram usadas no texto do pedido, porque falta a fonte oficial citada.
