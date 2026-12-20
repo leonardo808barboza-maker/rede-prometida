@@ -1,4 +1,4 @@
-﻿# Rede Prometida
+# Rede Prometida
 
 **Hackathon de Natal Papo de Dev RJ, 2026**  
 **Tema:** Segurança Pública  
@@ -71,10 +71,6 @@ Site estático em `site/` (HTML, CSS e JS puro, sem build, caminhos relativos). 
 
 Páginas: `index.html`, `cidade.html?c=CODIGO_IBGE`, `caminho.html`, `quem-cobra.html`, `oficio.html?c=CODIGO_IBGE` e `metodologia.html`. O pedido é um modelo fixo montado no navegador, sem IA e sem envio de dados.
 
-## Publicação e privacidade (M4)
-
-Ver a seção "Publicação" abaixo.
-
 
 ## Publicação
 
@@ -82,5 +78,5 @@ Passo a passo para subir `site/` pelo Gerenciador de Arquivos do cPanel: `docs/p
 
 Teste de privacidade (20/12/2026, aba Network e Resource Timing, site servido em subpasta `/a/b/rede/`): 11 páginas e estados (início com busca, cidades com delegacia, sem delegacia e com traço, caminho com e sem cidade, quem cobra, pedido com e sem cidade, metodologia e cidade inexistente), 0 requisições fora do próprio site, 0 cookies, 0 itens em localStorage e sessionStorage, 0 erros no console. A única saída para outro endereço é o botão "Sair rápido", que só navega quando o botão é clicado (ou Esc três vezes).
 
-Commit publicado: HASH_A_PREENCHER
+Commit publicado (o conteúdo de `site/` neste commit é o que vai para a hospedagem): `e2df995`. Os commits seguintes só mudam documentação fora de `site/`; confira com `git diff e2df995 HEAD --stat -- site`.
 URL publicada: a preencher depois do envio pelo cPanel
