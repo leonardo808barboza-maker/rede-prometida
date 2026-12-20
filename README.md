@@ -22,13 +22,13 @@ O site não coleta dados, não tem login, não usa cookies de rastreio e não fa
 
 ## Acesso à entrega
 
-**Site publicado na HostGator:** [URL do site publicado]
+**Site publicado na HostGator:** https://leonardodonascimento1796907548864.1780279.meusitehostgator.com.br/
 
 **Código-fonte:** https://github.com/leonardo808barboza-maker/rede-prometida
 
 ## Versão entregue
 
-**Identificação da versão:** o link do commit entregue vai no e-mail de submissão. O conteúdo de `site/` neste repositório é idêntico ao do commit [`ef3d0f4`](https://github.com/leonardo808barboza-maker/rede-prometida/commit/ef3d0f4), que é a versão publicada na hospedagem. Depois desse commit só houve mudanças em documentação, fora de `site/` (confira com `git diff ef3d0f4 HEAD --stat -- site`, que deve sair vazio).
+**Identificação da versão:** o link do commit entregue vai no e-mail de submissão. O conteúdo de `site/` neste repositório é idêntico ao do commit [`5f01fad`](https://github.com/leonardo808barboza-maker/rede-prometida/commit/5f01fad), que é a versão publicada na hospedagem. Depois desse commit só houve mudanças em documentação, fora de `site/` (confira com `git diff 5f01fad HEAD --stat -- site`, que deve sair vazio).
 
 O repositório e os materiais ficam acessíveis à organização de 21 a 25/12/2026, sem alteração da versão entregue.
 

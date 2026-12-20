@@ -1,4 +1,4 @@
-﻿# Metodologia (versão do M0, cresce a cada marco)
+# Metodologia (versão do M0, cresce a cada marco)
 
 ## O que o projeto mostra e o que não mostra
 
@@ -133,3 +133,7 @@ Dúvida de direcionamento (serviço dividido entre Estado e prefeitura): o texto
 
 
 A conferência feita à mão (M4): na base usada pelo site, pelo menos 281 de 5.251 cidades até 100 mil informaram ter delegacia da mulher, segundo a prefeitura em 2023 (5,4%); 3.634 informaram que não têm e 1.336 não informaram. A fórmula pública do site usa esse texto, com os três números, em vez de um percentual isolado.
+
+## Selo de cobertura
+
+O selo "Cobertura da fonte: X de 3" conta só os três serviços que a MUNIC 2023 pergunta: delegacia da mulher, casa-abrigo ou acolhimento e centro de referência. Atendimento alternativo, patrulha Maria da Penha e juizado ficam fora da conta, porque a fonte não pergunta sobre eles. O selo mostra quantos têm resposta na fonte, e não quantos existem na cidade. O texto explicativo aparece na página de cada cidade.
