@@ -15,7 +15,7 @@ document.addEventListener("DOMContentLoaded", function () {
     '<section aria-labelledby="h-prob"><h2 id="h-prob">O tamanho do problema</h2>' +
     '<div class="duo"><div><b>1.568</b>feminicídios no Brasil em 2025, alta de 14,5% desde 2021.<div class="src">FBSP</div></div>' +
     '<div><b>+950 mil</b>medidas protetivas de urgência foram apreciadas pelo Judiciário em 2025.<div class="src">CNJ, 11/05/2026</div></div></div>' +
-    '<p>Em 2025, o Judiciário apreciou mais de 950 mil medidas protetivas. A morte é só o fim da história.</p></section>' +
+    '<p>Em 2025, o Judiciário apreciou mais de 950 mil medidas protetivas. O feminicídio é o fim de uma história que quase sempre começa antes.</p></section>' +
 
     '<section aria-labelledby="h-cont"><h2 id="h-cont">Em cada 100 cidades, quantas têm delegacia da mulher?</h2>' +
     '<div class="seg" id="seg" role="group" aria-label="Tamanho da cidade">' +

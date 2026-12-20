@@ -60,6 +60,7 @@ document.addEventListener("DOMContentLoaded", function () {
       '<h1 id="pg" tabindex="-1">' + RP.esc(m.nome) + ', ' + m.uf + '</h1>' +
       '<div class="meta"><span>' + RP.fmt(m.pop_total) + ' habitantes</span><span>' + RP.fmt(m.pop_fem) + ' mulheres (Censo 2022)</span><span>Faixa: ' + m.faixa_rotulo + '</span></div>' +
       '<p class="selo">Cobertura da fonte: ' + m.cobertura.com_informacao + ' de ' + m.cobertura.de + ' serviços com informação</p>' +
+      '<p class="src" style="margin:6px 0 0">Entram na conta só os serviços que a MUNIC 2023 pergunta: delegacia da mulher, casa-abrigo ou acolhimento e centro de referência. Atendimento alternativo, patrulha e juizado ficam de fora, porque a fonte não pergunta sobre eles. A conta mostra quantos têm resposta, não quantos existem na cidade.</p>' +
       '<div class="resume">' + frase + '</div>' +
       '<p style="margin:12px 0 0"><a class="btn sec full" href="caminho.html?c=' + m.cod_ibge + '">Ver o caminho de atendimento aqui</a></p>' +
       '<section style="border:0;padding-top:26px"><h2>O que a fonte registra</h2>' + rows +
@@ -96,7 +97,7 @@ document.addEventListener("DOMContentLoaded", function () {
     document.getElementById("ficha").addEventListener("click", function () {
       var c = m.comparacao;
       var s = m.nome + " (" + m.uf + ")\n" + RP.fmt(m.pop_total) + " habitantes, " + RP.fmt(m.pop_fem) + " mulheres (Censo 2022). Faixa: " + m.faixa_rotulo + ".\n" +
-        "Cobertura da fonte: " + m.cobertura.com_informacao + " de " + m.cobertura.de + " serviços com informação.\n\n";
+        "Cobertura da fonte: " + m.cobertura.com_informacao + " de " + m.cobertura.de + " serviços com informação (delegacia da mulher, casa-abrigo ou acolhimento e centro de referência, os que a MUNIC 2023 pergunta).\n\n";
       RP.ROWS.forEach(function (r) { s += r[1] + ": " + RP.CHIP_CURTO[servico(m, r[0]).status] + " (IBGE, MUNIC 2023)\n"; });
       if (m.mais_proxima && m.rede.delegacia_mulher.status !== "tem") s += "\nDelegacia da mulher mais próxima que consta na fonte: " + m.mais_proxima.nome + " (" + m.mais_proxima.uf + "), " + RP.textoDistancia(m.mais_proxima) + ". Não é o trajeto.\n";
       s += "\nEntre as cidades da faixa \"" + m.faixa_rotulo + "\" com informação na fonte, " + (c.pct_uf_porte === null ? "sem dado no estado" : RP.pct(c.pct_uf_porte) + " em " + m.uf + " têm delegacia da mulher") + ". No Brasil, " + RP.pct(c.pct_brasil_porte) + ".\n\n" +
