@@ -137,3 +137,10 @@ A conferência feita à mão (M4): na base usada pelo site, pelo menos 281 de 5.
 ## Selo de cobertura
 
 O selo "Cobertura da fonte: X de 3" conta só os três serviços que a MUNIC 2023 pergunta: delegacia da mulher, casa-abrigo ou acolhimento e centro de referência. Atendimento alternativo, patrulha Maria da Penha e juizado ficam fora da conta, porque a fonte não pergunta sobre eles. O selo mostra quantos têm resposta na fonte, e não quantos existem na cidade. O texto explicativo aparece na página de cada cidade.
+
+## Gráfico por porte e linhas da página da cidade (rodada final)
+
+- **Gráfico da página inicial:** barras empilhadas por porte (até 100 mil, 100 a 500 mil, mais de 500 mil) com "Tem", "Não há segundo a fonte" e "Sem informação", lidas de `site/data/resumo.json`. Cada barra soma 100% das cidades da faixa. Aqui "Sem informação" fica visível, então o percentual de "Tem" até 100 mil é 281 de 5.251 (5,4%). Nas comparações da página de cada cidade, "Sem informação" fica fora do denominador (7,2%).
+- **Fórmulas, com exemplo real** (também em `metodologia.html`): percentual na faixa = Tem ÷ (Tem + Não há). Faixa de 50 a 100 mil no Brasil: 151 ÷ (151 + 187) = 44,7%. Até 100 mil: 281 ÷ (281 + 3.634) = 7,2%, e o piso 281 ÷ 5.251 = 5,4%.
+- **Linhas da página da cidade:** só os três serviços que a MUNIC 2023 pergunta têm linha (delegacia da mulher, casa-abrigo ou acolhimento, centro de referência). Atendimento alternativo, patrulha e juizado viraram uma nota, porque três linhas sempre "Sem informação" confundiam a leitura. O CSV da cidade continua listando as seis linhas.
+
