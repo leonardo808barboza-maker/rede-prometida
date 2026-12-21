@@ -27,7 +27,8 @@ document.addEventListener("DOMContentLoaded", function () {
       frase = "A fonte oficial não traz informação sobre delegacia da mulher neste município. Isso não significa que não exista.";
     }
 
-    var rows = RP.ROWS.map(function (r) {
+    var PERGUNTADOS = { delegacia_mulher: 1, casa_abrigo: 1, centro_referencia: 1 };
+    var rows = RP.ROWS.filter(function (r) { return PERGUNTADOS[r[0]]; }).map(function (r) {
       var s = servico(m, r[0]), chip = RP.CHIP[s.status];
       var nota = s.nota ? '<div class="nota">' + RP.esc(s.nota) + '</div>' : "";
       var fonte = s.status === "sem_info" && !s.valor_fonte && s.nota === RP.SEM_PERGUNTA ? "Fonte: não consta na MUNIC 2023" : "IBGE, MUNIC 2023, respondida pela prefeitura";
@@ -64,13 +65,14 @@ document.addEventListener("DOMContentLoaded", function () {
       '<div class="resume">' + frase + '</div>' +
       '<p style="margin:12px 0 0"><a class="btn sec full" href="caminho.html?c=' + m.cod_ibge + '">Ver o caminho de atendimento aqui</a></p>' +
       '<section style="border:0;padding-top:26px"><h2>O que a fonte registra</h2>' + rows +
-      '<p class="src">Toque em cada item para entender o que é. Quem responde à MUNIC é a prefeitura, e a delegacia da mulher é do Estado. Ausência na base não prova ausência na cidade. Um serviço pode estar em outra cidade e atender a região. Patrulha e juizado: a MUNIC 2023 não pergunta.</p></section>' +
+      '<p class="src">Toque em cada item para entender o que é. Quem responde à MUNIC é a prefeitura, e a delegacia da mulher é do Estado. Ausência na base não prova ausência na cidade. Um serviço pode estar em outra cidade e atender a região.</p>' +
+      '<p class="src"><b>Fora desta lista:</b> atendimento especializado alternativo, patrulha Maria da Penha e juizado ou vara especializada. A MUNIC 2023 não pergunta sobre eles, então o site não tem informação e não mostra uma linha para cada um. Isso não quer dizer que não existam: o pedido de informação pergunta por eles.</p></section>' +
       '<section aria-labelledby="h-cmp"><h2 id="h-cmp">Comparação com cidades do mesmo tamanho</h2><div class="cmp">' + cmpBlock + '</div>' +
       '<p class="src" style="margin-top:8px">Percentual de cidades da faixa "' + m.faixa_rotulo + '" com delegacia da mulher, só entre as que têm informação na fonte (Tem ou Não há). Quem está "sem informação" não entra na conta. Fonte: IBGE, MUNIC 2023 e Censo 2022. Não é ranking.</p></section>' +
       prox + alt +
       '<section aria-labelledby="h-lei"><h2 id="h-lei">O que a lei prevê aqui</h2><div class="law">' + lei + '</div></section>' +
       '<section aria-labelledby="h-help"><div class="help"><h3 id="h-help">Precisa de ajuda agora?</h3><div class="tels"><a href="tel:190">Ligar 190</a><a href="tel:180">Ligar 180</a></div><p class="small" style="margin:0">Em perigo, ligue 190. O 180 orienta e encaminha, a qualquer hora. Ligue antes de ir a qualquer serviço: os dados do site podem estar desatualizados (IBGE, MUNIC 2023).</p></div></section>' +
-      '<section aria-labelledby="h-out" style="border:0"><h2 id="h-out">Levar com você</h2><div class="cta2"><button class="btn sec" type="button" id="share">Copiar link</button><button class="btn sec" type="button" id="ficha">Imprimir ficha</button><button class="btn sec" type="button" id="csv">Baixar dados (CSV)</button></div></section><div style="height:12px"></div></div>' +
+      '<section aria-labelledby="h-out" style="border:0"><h2 id="h-out">Levar com você</h2><p>Mande esta página para a vereadora, o vereador ou o jornalista da sua cidade.</p><div class="cta2"><button class="btn sec" type="button" id="share">Copiar link</button><button class="btn sec" type="button" id="ficha">Imprimir ficha</button><button class="btn sec" type="button" id="csv">Baixar dados (CSV)</button></div></section><div style="height:12px"></div></div>' +
       '<div class="cta noprint"><div class="wrap"><a class="btn full" href="oficio.html?c=' + m.cod_ibge + '">Pergunte ao órgão</a></div></div>';
     document.getElementById("pg").focus({ preventScroll: true });
     ligar(m);

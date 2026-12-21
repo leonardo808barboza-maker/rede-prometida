@@ -1,16 +1,31 @@
-/* Página inicial. Textos do protótipo (docs/prototipo.html). */
+/* Página inicial. Textos do protótipo (docs/prototipo.html), com a rodada final de ajustes. */
 document.addEventListener("DOMContentLoaded", function () {
   var app = document.getElementById("app");
   var DOTS = { 5: "cidades com até 100 mil habitantes", 81: "cidades médias", 98: "cidades com mais de 500 mil habitantes" };
 
   app.innerHTML = '<div class="wrap">' +
     '<section class="first"><h1 id="pg" tabindex="-1">Toda mulher tem direito à proteção. O atendimento especializado ainda depende de onde ela mora.</h1>' +
-    '<p class="lead">Veja o que a fonte oficial registra na rede de proteção à mulher da sua cidade, compare com cidades do mesmo tamanho e pergunte ao órgão certo o que está sendo feito.</p>' +
-    '<div class="doors"><a class="door p" href="caminho.html"><b>Preciso de orientação</b><span>Veja o caminho de atendimento na sua cidade, em passos simples.</span></a>' +
+    '<p class="lead">Para vereadoras, jornalistas, ONGs, conselhos, pesquisadoras e qualquer pessoa que queira perguntar ao poder público. Se você precisa de ajuda agora, ligue <a href="tel:190">190</a> ou <a href="tel:180">180</a>.</p>' +
+    '<h2 class="q-fazer" id="h-fazer">O que você quer fazer?</h2>' +
+    '<div class="doors" role="group" aria-labelledby="h-fazer"><a class="door p" href="caminho.html"><b>Preciso de orientação</b><span>Veja o caminho de atendimento na sua cidade, em passos simples.</span></a>' +
     '<a class="door" href="quem-cobra.html"><b>Quero perguntar ao poder público</b><span>Para vereadoras, jornalistas, ONGs e conselhos.</span></a></div>' +
     '<div class="search"><label for="q" style="margin-top:0">Ou vá direto à sua cidade</label><input id="q" type="text" autocomplete="off" placeholder="Digite o nome da cidade" aria-controls="sug"><ul class="sug" id="sug" hidden></ul></div>' +
-    '<div class="small">Ou veja um exemplo:</div><div class="chips" id="ex"></div>' +
+    '<div class="small">Exemplos:</div><div class="chips" id="ex"></div>' +
     '<p class="src" style="margin-top:14px">Sem cadastro. O que você digita fica só no seu aparelho.</p></section>' +
+
+    '<section aria-labelledby="h-30"><h2 id="h-30">Em 30 segundos</h2><dl class="s30">' +
+    '<dt>O problema</dt><dd>Metade dos feminicídios de 2024 foi em cidades com até 100 mil habitantes, onde só 5% têm delegacia da mulher. Nas cidades com mais de 500 mil, 98%. O site não diz que uma coisa causa a outra.</dd>' +
+    '<dt>O que falta</dt><dd>Os dados oficiais estão espalhados e são difíceis de comparar entre cidades.</dd>' +
+    '<dt>O que o site faz</dt><dd>Mostra, para cada município, o que a fonte oficial registra, compara com cidades do mesmo tamanho e monta um pedido de informação pronto.</dd>' +
+    '<dt>Para quê</dt><dd>Para a pergunta chegar a quem decide. A resposta do órgão é informação pública.</dd>' +
+    '<dt>Se você precisa de ajuda agora</dt><dd>Ligue <a href="tel:190">190</a> (polícia) ou <a href="tel:180">180</a> (orientação, a qualquer hora).</dd>' +
+    '<dt>O que o site não é</dt><dd>Não é serviço de emergência, nem canal de denúncia, nem ranking de cidades, e não guarda dados de quem usa.</dd></dl></section>' +
+
+    '<section aria-labelledby="h-how"><h2 id="h-how">Como funciona</h2><ol class="steps">' +
+    '<li><div><b>Veja a sua cidade</b>O que a fonte oficial registra, sempre com fonte e ano.</div></li>' +
+    '<li><div><b>Compare</b>Com cidades do mesmo tamanho, no seu estado e no país.</div></li>' +
+    '<li><div><b>Pergunte</b>Um pedido de informação pronto, para o órgão certo, com perguntas e solicitações viáveis. Você revisa e envia.</div></li>' +
+    '<li><div><b>Use a resposta</b>A resposta do órgão é informação pública. Vereadoras levam à Câmara, jornalistas à pauta, ONGs ao relatório. Sem resposta no prazo, cabe recurso.</div></li></ol></section>' +
 
     '<section aria-labelledby="h-prob"><h2 id="h-prob">O tamanho do problema</h2>' +
     '<div class="duo"><div><b>1.568</b>feminicídios no Brasil em 2025, alta de 14,5% desde 2021.<div class="src">FBSP</div></div>' +
@@ -39,6 +54,9 @@ document.addEventListener("DOMContentLoaded", function () {
     '<p class="src">FBSP, 2024. Taxas em cidades pequenas variam muito de um ano para outro.</p>' +
     '<p class="small" style="margin-top:10px">O site não afirma que uma coisa causa a outra. Mostra que a rede é desigual justamente onde a violência pesa mais.</p></section>' +
 
+    '<section aria-labelledby="h-chart"><h2 id="h-chart">Delegacia da mulher por porte, segundo as prefeituras</h2>' +
+    '<div id="chart" aria-live="polite"><p class="src">Carregando o gráfico.</p></div></section>' +
+
     '<section aria-labelledby="h-real"><h2 id="h-real">A lei prevê. A realidade ainda não chegou.</h2>' +
     '<div class="stat"><b>22%</b><div>das delegacias exclusivas da mulher informaram funcionar 24 horas (62 de 282), apesar de a lei exigir.<div class="src">Ministério da Justiça, 10º Diagnóstico, ano-base 2025</div></div></div>' +
     '<div class="stat"><b>90%</b><div>dos pedidos de medida protetiva são analisados em até dois dias, e 53% das decisões saem no mesmo dia do ajuizamento. O tempo médio caiu de cerca de 14 dias em 2020 para cerca de 3 dias em 2026.<div class="src">CNJ, 19/05/2026</div></div></div>' +
@@ -50,14 +68,25 @@ document.addEventListener("DOMContentLoaded", function () {
     '<section aria-labelledby="h-alt"><h2 id="h-alt">Nem toda cidade precisa de uma delegacia nova</h2><p>Criar uma delegacia da mulher exige delegada, equipe, prédio e orçamento do Estado. Uma cidade de 15 mil habitantes dificilmente terá uma no curto prazo. Por isso o pedido pergunta também por caminhos mais viáveis:</p>' +
     RP.altRows() + '<p class="src">Toque para entender cada um. Fontes: Lei 14.541/2023 e Caderno do Ministério da Justiça sobre as delegacias da mulher.</p></section>' +
 
-    '<section aria-labelledby="h-how"><h2 id="h-how">Como funciona</h2><ol class="steps">' +
-    '<li><div><b>Veja a sua cidade</b>O que a fonte oficial registra, sempre com fonte e ano.</div></li>' +
-    '<li><div><b>Compare</b>Com cidades do mesmo tamanho, no seu estado e no país.</div></li>' +
-    '<li><div><b>Pergunte</b>Um pedido de informação pronto, para o órgão certo, com perguntas e solicitações viáveis. Você revisa e envia.</div></li>' +
-    '<li><div><b>Use a resposta</b>A resposta do órgão é informação pública. Vereadoras levam à Câmara, jornalistas à pauta, ONGs ao relatório. Sem resposta no prazo, cabe recurso.</div></li></ol></section>' +
+    '<section aria-labelledby="h-ex"><h2 id="h-ex">Exemplo real: Camocim (CE)</h2>' +
+    '<p class="small">Trechos copiados da página e do pedido de Camocim, com dados públicos do IBGE.</p>' +
+    '<div class="ex"><div class="ex-b"><b>Dados da cidade</b>62.326 habitantes, 32.025 mulheres (Censo 2022). Faixa de porte: 50 a 100 mil.</div>' +
+    '<div class="ex-b"><b>O que a fonte registra (MUNIC 2023, respondida pela prefeitura)</b>Delegacia da mulher: Não há, segundo a fonte. Casa-abrigo ou acolhimento: Não há, segundo a fonte. Centro de referência: Tem, segundo a fonte.</div>' +
+    '<div class="ex-b"><b>Comparação com o mesmo porte</b>13,8% das cidades dessa faixa no Ceará têm delegacia da mulher (29 com informação, de 29). No Brasil, 44,7% (338 com informação, de 338).</div>' +
+    '<div class="ex-b"><b>Delegacia da mulher mais próxima que consta na fonte</b>Parnaíba (PI), a cerca de 102,3 km em linha reta entre pontos de referência dos municípios. Não é o trajeto. Ligue antes de ir.</div>' +
+    '<div class="ex-b"><b>Trecho do pedido gerado</b><blockquote class="ex-q">' +
+    '<p><i>Contexto.</i> Segundo a fonte oficial consultada (IBGE, MUNIC 2023, respondida pela prefeitura, e Censo 2022), o município de Camocim (CE), com 62.326 habitantes, sendo 32.025 mulheres, não consta com delegacia da mulher.</p>' +
+    '<p><i>Pergunta.</i> Como é feito, hoje, o atendimento de mulheres em situação de violência na delegacia que atende o município? Há agente feminina e espaço reservado?</p>' +
+    '<p><i>Solicitação (peço que o órgão avalie e informe o que for viável).</i> Avaliar sala especializada ou atendimento por videoconferência com unidade especializada, onde não houver unidade no município.</p></blockquote></div></div>' +
+    '<p class="cta2"><a class="btn sec" href="cidade.html?c=2302602">Ver a página de Camocim</a><a class="btn sec" href="oficio.html?c=2302602">Ver o pedido completo</a></p></section>' +
 
-    '<section aria-labelledby="h-not"><h2 id="h-not">O que este site não faz</h2>' +
-    '<ul class="nots"><li>Não recebe relato de vítima nem guarda dados de quem usa.</li><li>Não é guia de emergência. Em perigo, ligue 190.</li><li>Não afirma que delegacia reduz crime.</li><li>Não diz que uma cidade é segura ou perigosa, nem faz ranking.</li></ul>' +
+    '<section aria-labelledby="h-quem"><h2 id="h-quem">Quem usa e como</h2>' +
+    '<table class="quem"><thead><tr><th scope="col">Quem</th><th scope="col">Como usa</th></tr></thead><tbody>' +
+    '<tr><th scope="row">Vereadora</th><td>Vê a lacuna da cidade e usa o pedido como base para o requerimento de informação da Câmara. Leva a resposta ao plenário.</td></tr>' +
+    '<tr><th scope="row">Jornalista</th><td>Pergunta ao Estado ou à prefeitura o que a base não mostra e leva a resposta pública à pauta.</td></tr>' +
+    '<tr><th scope="row">ONG ou conselho</th><td>Usa a comparação por porte e a resposta do órgão no relatório e na cobrança de articulação com o Estado.</td></tr>' +
+    '<tr><th scope="row">Pesquisadora</th><td>Baixa o CSV dos 5.570 municípios e confere o método e as fontes.</td></tr>' +
+    '<tr><th scope="row">Cidadã</th><td>Consulta a cidade, vê o caminho de atendimento ou envia o pedido depois de revisar. Em perigo, 190 e 180.</td></tr></tbody></table>' +
     '<p style="margin-top:14px"><a href="metodologia.html">Ver método, fontes e limites</a></p></section></div>';
 
   // 100 bolinhas
@@ -88,13 +117,28 @@ document.addEventListener("DOMContentLoaded", function () {
     }).join("");
   }).catch(function () { /* exemplos são opcionais */ });
 
+  function um(v) { return RP.pct(Math.round(v * 10) / 10); }
+  function barra(rotulo, r) {
+    var n = r.n_municipios, p = function (x) { return x / n * 100; };
+    var alt = rotulo + ", " + RP.fmt(n) + " cidades: " + RP.fmt(r.tem) + " com delegacia da mulher, " + RP.fmt(r.nao_ha) + " sem, segundo a fonte, e " + RP.fmt(r.sem_info) + " sem informação.";
+    return '<div class="stk"><div class="stk-h"><b>' + rotulo + '</b><span>' + RP.fmt(n) + ' cidades</span></div>' +
+      '<div class="stack" role="img" aria-label="' + alt + '"><i class="s-tem" style="width:' + p(r.tem) + '%"></i><i class="s-nao" style="width:' + p(r.nao_ha) + '%"></i><i class="s-sem" style="width:' + p(r.sem_info) + '%"></i></div>' +
+      '<p class="stk-n"><span class="sw s-tem"></span>Tem: ' + RP.fmt(r.tem) + ' (' + um(p(r.tem)) + ') <span class="sw s-nao"></span>Não há: ' + RP.fmt(r.nao_ha) + ' (' + um(p(r.nao_ha)) + ') <span class="sw s-sem"></span>Sem informação: ' + RP.fmt(r.sem_info) + ' (' + um(p(r.sem_info)) + ')</p></div>';
+  }
+
   RP.getJSON("data/resumo.json").then(function (r) {
     var a = r.ate_100_mil;
     document.getElementById("base-propria").textContent =
       "Na base usada por este site (IBGE, MUNIC 2023): pelo menos " + RP.fmt(a.tem) + " de " + RP.fmt(a.n_municipios) +
       " cidades até 100 mil informaram ter delegacia da mulher, segundo a prefeitura em 2023 (" + RP.pct(a.pct_se_sem_info_contasse_como_nao_ha) +
       "). " + RP.fmt(a.nao_ha) + " informaram que não têm e " + RP.fmt(a.sem_info) + " não informaram. Os números das bolinhas são do FBSP.";
-  }).catch(function () { });
+    var f = {}; r.por_faixa.forEach(function (x) { f[x.faixa] = x; });
+    document.getElementById("chart").innerHTML =
+      barra("Até 100 mil habitantes", a) + barra("De 100 a 500 mil", f["100k_500k"]) + barra("Mais de 500 mil", f["mais_500k"]) +
+      '<p class="src">Cada barra soma 100% das cidades da faixa, e o n está ao lado do nome. "Sem informação" aparece aqui e fica fora do denominador na comparação por porte de cada cidade (por isso lá o percentual até 100 mil é 7,2%, e aqui 5,4%). Fonte: IBGE, MUNIC 2023, respondida pela prefeitura, e Censo 2022 para o porte.</p>';
+  }).catch(function () {
+    document.getElementById("chart").innerHTML = '<p class="src">Não foi possível carregar o gráfico agora. Os números por porte estão na página de método.</p>';
+  });
 
   document.getElementById("pg").focus({ preventScroll: true });
 });
