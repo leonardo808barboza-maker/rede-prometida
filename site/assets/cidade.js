@@ -62,17 +62,19 @@ document.addEventListener("DOMContentLoaded", function () {
       '<div class="meta"><span>' + RP.fmt(m.pop_total) + ' habitantes</span><span>' + RP.fmt(m.pop_fem) + ' mulheres (Censo 2022)</span><span>Faixa: ' + m.faixa_rotulo + '</span></div>' +
       '<p class="selo">Cobertura da fonte: ' + m.cobertura.com_informacao + ' de ' + m.cobertura.de + ' serviços com informação</p>' +
       '<p class="src" style="margin:6px 0 0">Entram na conta só os serviços que a MUNIC 2023 pergunta: delegacia da mulher, casa-abrigo ou acolhimento e centro de referência. Atendimento alternativo, patrulha e juizado ficam de fora, porque a fonte não pergunta sobre eles. A conta mostra quantos têm resposta, não quantos existem na cidade.</p>' +
+      '<div class="colunas"><div class="col-a">' +
       '<div class="resume">' + frase + '</div>' +
       '<p style="margin:12px 0 0"><a class="btn sec full" href="caminho.html?c=' + m.cod_ibge + '">Ver o caminho de atendimento aqui</a></p>' +
       '<section style="border:0;padding-top:26px"><h2>O que a fonte registra</h2>' + rows +
       '<p class="src">Toque em cada item para entender o que é. Quem responde à MUNIC é a prefeitura, e a delegacia da mulher é do Estado. Ausência na base não prova ausência na cidade. Um serviço pode estar em outra cidade e atender a região.</p>' +
       '<p class="src"><b>Fora desta lista:</b> atendimento especializado alternativo, patrulha Maria da Penha e juizado ou vara especializada. A MUNIC 2023 não pergunta sobre eles, então o site não tem informação e não mostra uma linha para cada um. Isso não quer dizer que não existam: o pedido de informação pergunta por eles.</p></section>' +
+      '</div><div class="col-b">' +
       '<section aria-labelledby="h-cmp"><h2 id="h-cmp">Comparação com cidades do mesmo tamanho</h2><div class="cmp">' + cmpBlock + '</div>' +
       '<p class="src" style="margin-top:8px">Percentual de cidades da faixa "' + m.faixa_rotulo + '" com delegacia da mulher, só entre as que têm informação na fonte (Tem ou Não há). Quem está "sem informação" não entra na conta. Fonte: IBGE, MUNIC 2023 e Censo 2022. Não é ranking.</p></section>' +
       prox + alt +
       '<section aria-labelledby="h-lei"><h2 id="h-lei">O que a lei prevê aqui</h2><div class="law">' + lei + '</div></section>' +
       '<section aria-labelledby="h-help"><div class="help"><h3 id="h-help">Precisa de ajuda agora?</h3><div class="tels"><a href="tel:190">Ligar 190</a><a href="tel:180">Ligar 180</a></div><p class="small" style="margin:0">Em perigo, ligue 190. O 180 orienta e encaminha, a qualquer hora. Ligue antes de ir a qualquer serviço: os dados do site podem estar desatualizados (IBGE, MUNIC 2023).</p></div></section>' +
-      '<section aria-labelledby="h-out" style="border:0"><h2 id="h-out">Levar com você</h2><p>Mande esta página para a vereadora, o vereador ou o jornalista da sua cidade.</p><div class="cta2"><button class="btn sec" type="button" id="share">Copiar link</button><button class="btn sec" type="button" id="ficha">Imprimir ficha</button><button class="btn sec" type="button" id="csv">Baixar dados (CSV)</button></div></section><div style="height:12px"></div></div>' +
+      '<section aria-labelledby="h-out" style="border:0"><h2 id="h-out">Levar com você</h2><p>Mande esta página para a vereadora, o vereador ou o jornalista da sua cidade.</p><div class="cta2"><button class="btn sec" type="button" id="share">Copiar link</button><button class="btn sec" type="button" id="ficha">Imprimir ficha</button><button class="btn sec" type="button" id="csv">Baixar dados (CSV)</button></div></section></div></div><div style="height:12px"></div></div>' +
       '<div class="cta noprint"><div class="wrap"><a class="btn full" href="oficio.html?c=' + m.cod_ibge + '">Pergunte ao órgão</a></div></div>';
     document.getElementById("pg").focus({ preventScroll: true });
     ligar(m);

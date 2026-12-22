@@ -153,12 +153,47 @@ table.quem thead th{border-top:0;font-size:14px;color:var(--ink2)}
 table.quem tbody th{width:34%;color:var(--violet)}
 @media (prefers-reduced-motion:reduce){.d{transition:none}html{scroll-behavior:auto}#toast{transition:none}}
 @media (min-width:760px){body{font-size:18px}.wrap{max-width:720px}}
+.stats{margin:0}
 @media (min-width:900px){
-  .sos .wrap,.brand-wrap,.hero,footer .wrap{max-width:1200px;padding-left:40px;padding-right:40px}
+  body.larga .wrap{max-width:1200px;padding-left:40px;padding-right:40px}
+  body.leitura .wrap{max-width:880px;padding-left:40px;padding-right:40px}
+  .sos .wrap{padding-top:4px;padding-bottom:4px}
+  p,li,dd,.more{max-width:70ch}
   .hero section.first{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:56px;align-items:start;padding-top:28px}
   .hero-viz{display:block;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:24px;margin-top:28px}
   .hero-viz h2{font-size:24px}
   .hero h1{font-size:48px}
   .doors{grid-template-columns:1fr 1fr}
+  .s30{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+  .s30 .c{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+  .s30 dt{margin-top:0}
+  .steps.como{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+  .steps.como li{display:block}
+  .steps.como li::before{margin-bottom:10px}
+  .stats{display:grid;gap:16px;margin:14px 0}
+  .stats.tres{grid-template-columns:repeat(3,1fr)}
+  .stats.duas{grid-template-columns:repeat(2,1fr)}
+  .stats .stat{display:block;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px}
+  .stats .stat b{display:block;margin-bottom:8px}
+  .duo{max-width:780px}
+  .grid,.seg{max-width:480px}
+  .rate{max-width:640px}
+  .quote{max-width:26em}
+  .law{max-width:780px}
+  #chart,table.quem{width:100%}
+  table.quem tbody th{width:22%}
+  .ex{display:grid;grid-template-columns:1fr 1fr;gap:0 40px}
+  .ex .ex-b:last-child{grid-column:1/-1}
+  h2+details.row,details.row{max-width:800px}
+  .cta2{max-width:640px}
+  .colunas{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;align-items:start;margin-top:8px}
+  .col-a>section:first-of-type{padding-top:18px!important}
+  .col-b>section:first-child{border-top:0;padding-top:0}
+  body.larga .cta .wrap{justify-items:center}
+  body.larga .cta .btn{max-width:520px}
+  textarea{min-height:520px}
+}
+@media (min-width:1200px){
+  .hero h1{font-size:56px}
 }
 @media print{.noprint{display:none!important}#printout{display:block!important}body{background:#fff}}
