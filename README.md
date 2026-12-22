@@ -3,10 +3,12 @@
 **Hackathon de Natal, Papo de Dev RJ, 2026**  
 **Tema:** Segurança Pública  
 **Participante:** Leonardo do Nascimento Barboza  
-**Área de atuação:** [sua área de atuação]  
+**Área de atuação:** Dados (análise de dados, com foco em engenharia de dados)  
 **Formato da entrega:** site estático publicado na HostGator  
 **Pitch:** descritivo completo com prints em [docs/perguntas-projeto.md](docs/perguntas-projeto.md#4-faça-o-pitch-do-seu-projeto)  
-**Perfil para divulgação em caso de premiação:** [link do seu perfil]
+**Perfil para divulgação em caso de premiação:** https://github.com/leonardo808barboza-maker
+
+**Cada um dos 5.570 municípios tem a sua página, com a rede registrada na fonte oficial, a comparação com cidades do mesmo porte e o pedido de informação pronto.** Exemplo: [Camocim (CE)](https://leonardodonascimento1796907548864.1780279.meusitehostgator.com.br/cidade.html?c=2302602).
 
 **Para quem é:** vereadoras, jornalistas, ONGs, conselhos, pesquisadoras e qualquer pessoa que queira perguntar ao poder público. Se você precisa de ajuda agora, ligue 190 ou 180.
 
@@ -151,5 +153,6 @@ Como próximos passos, sem prometer prazo: mais fontes oficiais com exportação
 - 1.331 municípios têm um traço no campo da delegacia da mulher, que o dicionário do IBGE não define. O site os mostra como "Sem informação", com nota.
 - Atendimento alternativo, patrulha Maria da Penha e juizado não são perguntados pela MUNIC 2023: a página da cidade traz só uma nota sobre eles, e no CSV da cidade eles aparecem como "Sem informação".
 - As coordenadas vêm de repositório aberto que não informa se o ponto é a sede ou o centro do município.
-- O texto do pedido e a regra de competência ainda não foram validados por pessoa da área (policial ou jurista). Os números nacionais da página inicial vêm do FBSP (conferidos no infográfico oficial) e do CNJ (parte ainda sem conferência na fonte primária): ver a bibliografia.
+- O texto do pedido e a regra de competência ainda não foram validados por pessoa da área (policial ou jurista). Os números nacionais da página inicial vêm do FBSP (conferidos no infográfico oficial) e do CNJ (conferidos nas notas oficiais do CNJ): ver a bibliografia.
 - Próximos passos: painel público de respostas, mais fontes (Sinesp, Judiciário), validação do texto com profissionais, lembrete de prazo e o mesmo motor para outras redes de proteção.
+- Cruzar a cobertura da rede com feminicídios por município (dados das secretarias estaduais de segurança) para mostrar onde falta suporte especializado onde a violência é maior.
