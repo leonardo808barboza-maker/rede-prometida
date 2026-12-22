@@ -24,10 +24,10 @@ document.addEventListener("DOMContentLoaded", function () {
 
     '<div class="wrap">' +
     '<section aria-labelledby="h-30"><h2 id="h-30">Entenda em 30 segundos</h2><dl class="s30">' +
-    '<div class="c"><dt>O problema</dt><dd>Metade dos feminicídios de 2024 foi em cidades com até 100 mil habitantes, onde só 5% têm delegacia da mulher. Nas cidades com mais de 500 mil, 98%. O site não diz que uma coisa causa a outra.</dd></div>' +
-    '<div class="c"><dt>O que falta</dt><dd>Os dados oficiais estão espalhados e são difíceis de comparar entre cidades.</dd></div>' +
-    '<div class="c"><dt>O que o site faz</dt><dd>Mostra, para cada município, o que a fonte oficial registra, compara com cidades do mesmo tamanho e monta um pedido de informação pronto.</dd></div>' +
-    '<div class="c"><dt>Para quê</dt><dd>Para a pergunta chegar a quem decide. A resposta do órgão é informação pública.</dd></div>' +
+    '<div class="c"><dt>O problema</dt><dd>O atendimento especializado à mulher depende de onde ela mora. Metade dos feminicídios de 2024 foi em cidades de até 100 mil habitantes, e só 5% delas têm delegacia da mulher.</dd></div>' +
+    '<div class="c"><dt>O que falta</dt><dd>Os dados existem, são oficiais e públicos (IBGE, FBSP, CNJ), mas estão espalhados em bases e formatos que a sociedade não consegue ler. Ninguém vê, cidade por cidade, o que existe e o que falta.</dd></div>' +
+    '<div class="c"><dt>O que o site faz</dt><dd>Reúne essas fontes e mostra, para cada um dos 5.570 municípios, a rede registrada e a comparação com cidades do mesmo porte. Depois monta o pedido de informação, com as perguntas certas para o órgão certo.</dd></div>' +
+    '<div class="c"><dt>Para quem</dt><dd>Vereadora, jornalista, ONG, pesquisadora e cidadã. O site entrega os dados e o modelo de pedido. Quem envia é você, e a resposta, ou a falta dela, vira informação pública.</dd></div>' +
     '<div class="c"><dt>Se você precisa de ajuda agora</dt><dd>Ligue <a href="tel:190">190</a> (polícia) ou <a href="tel:180">180</a> (orientação, a qualquer hora).</dd></div>' +
     '<div class="c"><dt>O que o site não é</dt><dd>Não é serviço de emergência, nem canal de denúncia, nem ranking de cidades, e não guarda dados de quem usa.</dd></div></dl></section>' +
 
