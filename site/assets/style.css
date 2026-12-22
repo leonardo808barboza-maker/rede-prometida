@@ -16,6 +16,8 @@ a{color:var(--violet)}
 .sos{position:sticky;top:0;z-index:30;background:var(--violet-soft);color:var(--ink);border-bottom:1px solid #D6CBEA}
 .sos .wrap{display:flex;gap:6px;align-items:center;padding-top:4px;padding-bottom:4px;padding-left:12px;padding-right:12px;font-size:13px}
 .sos .lbl{flex:1 1 auto;line-height:1.2}
+@media (max-width:599px){.sos .wrap{flex-wrap:wrap}.sos .lbl{flex:1 0 100%}}
+@media (max-width:389px){.sos .wrap{gap:4px}.sos .wrap a.tel,.sos .wrap button{padding-left:8px;padding-right:8px;font-size:13px}}
 .sos a.tel{color:#fff;text-decoration:none;background:var(--violet);border-radius:999px;padding:0 10px;min-height:36px;display:inline-flex;align-items:center;gap:4px;white-space:nowrap}
 .sos a.tel.p190{background:var(--sos)}
 .sos button{background:transparent;border:1.5px solid var(--violet);color:var(--violet);border-radius:999px;padding:0 10px;font:inherit;min-height:36px;cursor:pointer;white-space:nowrap}

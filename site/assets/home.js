@@ -10,11 +10,11 @@ document.addEventListener("DOMContentLoaded", function () {
   app.innerHTML = '<div class="wrap hero">' +
     '<section class="first"><div class="hero-txt"><p class="olho">Dados oficiais da rede de proteção à mulher, cidade por cidade</p>' +
     '<h1 id="pg" tabindex="-1">Toda mulher tem direito à proteção.</h1>' +
-    '<p class="lead">O atendimento especializado ainda depende de onde ela mora. Os dados oficiais existem, mas estão espalhados. A Rede Prometida reúne, mostra a situação da sua cidade e monta o pedido pronto para perguntar ao órgão certo.</p>' +
+    '<p class="lead">O atendimento especializado ainda depende de onde ela mora. Onde a violência pesa, a rede de proteção é menor, e os dados oficiais sobre isso estavam espalhados. A Rede Prometida reúne esses dados, mostra a lacuna da sua cidade e monta um pedido de informação para perguntar ao órgão certo como a mulher é atendida ali e o que dá para melhorar.</p>' +
     '<p class="small">O site entrega os dados e o modelo de pedido. Quem envia é você.</p>' +
     '<ol class="faixa"><li><b>1</b> Veja a sua cidade</li><li><b>2</b> Compare com cidades do mesmo tamanho</li><li><b>3</b> Pergunte ao órgão certo</li></ol>' +
     '<div class="doors"><a class="door p" href="quem-cobra.html"><b>Ver minha cidade e perguntar ao poder público <i aria-hidden="true">→</i></b><span>Para quem pergunta e cobra: vereadoras, jornalistas, ONGs, conselhos, pesquisadoras e qualquer pessoa</span></a>' +
-    '<a class="door s" href="caminho.html"><b>Preciso de orientação <i aria-hidden="true">→</i></b><span>O caminho de atendimento. Em perigo, 190 e 180.</span></a></div>' +
+    '<a class="door s" href="caminho.html"><b>Preciso de orientação <i aria-hidden="true">→</i></b><span>Apoio: o caminho de atendimento. Em perigo, 190 e 180.</span></a></div>' +
     '<div class="search"><label for="q" style="margin-top:0">Ou vá direto à sua cidade</label><input id="q" type="text" autocomplete="off" placeholder="Digite o nome da cidade" aria-controls="sug"><ul class="sug" id="sug" hidden></ul></div>' +
     '<div class="small">Exemplos:</div><div class="chips" id="ex"></div>' +
     '<p class="src" style="margin-top:14px">Sem cadastro. O que você digita fica só no seu aparelho.</p></div>' +
@@ -34,7 +34,7 @@ document.addEventListener("DOMContentLoaded", function () {
     '<section aria-labelledby="h-how"><h2 id="h-how">Como funciona</h2><p class="destaque">Fazer o dado público sair da planilha e virar pergunta ao órgão certo.</p><ol class="steps como">' +
     '<li><div><b>Veja a sua cidade</b>O que a fonte oficial registra, sempre com fonte e ano.</div></li>' +
     '<li><div><b>Compare</b>Com cidades do mesmo tamanho, no seu estado e no país.</div></li>' +
-    '<li><div><b>Pergunte</b>Um pedido de informação pronto, para o órgão certo, com perguntas e solicitações viáveis. Você revisa e envia.</div></li>' +
+    '<li><div><b>Pergunte</b>Um pedido de informação pronto, pela Lei de Acesso à Informação, para o órgão certo, com perguntas e solicitações viáveis. Você revisa e envia.</div></li>' +
     '<li><div><b>Use a resposta</b>A resposta do órgão é informação pública. Vereadoras levam à Câmara, jornalistas à pauta, ONGs ao relatório. Sem resposta no prazo, cabe recurso.</div></li></ol></section>' +
 
     '<section aria-labelledby="h-ex"><h2 id="h-ex">Exemplo real: Camocim (CE)</h2>' +

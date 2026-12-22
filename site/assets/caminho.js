@@ -6,7 +6,7 @@ document.addEventListener("DOMContentLoaded", function () {
   function corpo(cidadeHtml) {
     return '<div class="wrap"><a class="crumb" href="index.html">Voltar ao início</a>' +
       '<h1 id="pg" tabindex="-1">O caminho de atendimento</h1>' +
-      '<p class="lead">Passos simples para quem precisa de orientação. Em perigo agora, ligue 190.</p>' +
+      '<p class="lead">Você não precisa decidir tudo agora. Estes são passos simples para quem precisa de orientação. Em perigo agora, ligue 190.</p>' +
       '<div class="help grandes" style="margin:14px 0"><h3>Comece por aqui</h3><div class="tels"><a href="tel:190" aria-label="Ligar 190, polícia"><b>190</b> Polícia</a><a href="tel:180" aria-label="Ligar 180, central de atendimento à mulher"><b>180</b> Mulher</a></div></div>' +
       cidadeHtml +
       '<section aria-labelledby="h-pas"><h2 id="h-pas">Passo a passo</h2><ol class="steps">' +
