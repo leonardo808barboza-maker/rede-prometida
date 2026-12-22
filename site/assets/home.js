@@ -3,17 +3,27 @@ document.addEventListener("DOMContentLoaded", function () {
   var app = document.getElementById("app");
   var DOTS = { 5: "cidades com até 100 mil habitantes", 81: "cidades médias", 98: "cidades com mais de 500 mil habitantes" };
 
-  app.innerHTML = '<div class="wrap">' +
-    '<section class="first"><h1 id="pg" tabindex="-1">Toda mulher tem direito à proteção. O atendimento especializado ainda depende de onde ela mora.</h1>' +
-    '<p class="lead">Para vereadoras, jornalistas, ONGs, conselhos, pesquisadoras e qualquer pessoa que queira perguntar ao poder público. Se você precisa de ajuda agora, ligue <a href="tel:190">190</a> ou <a href="tel:180">180</a>.</p>' +
-    '<h2 class="q-fazer" id="h-fazer">O que você quer fazer?</h2>' +
-    '<div class="doors" role="group" aria-labelledby="h-fazer"><a class="door p" href="caminho.html"><b>Preciso de orientação</b><span>Veja o caminho de atendimento na sua cidade, em passos simples.</span></a>' +
-    '<a class="door" href="quem-cobra.html"><b>Quero perguntar ao poder público</b><span>Para vereadoras, jornalistas, ONGs e conselhos.</span></a></div>' +
+  function viz(rotulo, v) {
+    return '<div class="viz-l"><span>' + rotulo + '</span><div class="bar" role="img" aria-label="' + rotulo + ': ' + v + ' por cento"><i style="width:' + v + '%"></i></div><b>' + v + '%</b></div>';
+  }
+
+  app.innerHTML = '<div class="wrap hero">' +
+    '<section class="first"><div class="hero-txt"><p class="olho">Dados oficiais da rede de proteção à mulher, cidade por cidade</p>' +
+    '<h1 id="pg" tabindex="-1">Toda mulher tem direito à proteção.</h1>' +
+    '<p class="lead">O atendimento especializado ainda depende de onde ela mora. Os dados oficiais existem, mas estão espalhados. A Rede Prometida reúne, mostra a situação da sua cidade e monta o pedido pronto para perguntar ao órgão certo.</p>' +
+    '<p class="small">O site entrega os dados e o modelo de pedido. Quem envia é você.</p>' +
+    '<ol class="faixa"><li><b>1</b> Veja a sua cidade</li><li><b>2</b> Compare com cidades do mesmo tamanho</li><li><b>3</b> Pergunte ao órgão certo</li></ol>' +
+    '<div class="doors"><a class="door p" href="quem-cobra.html"><b>Ver minha cidade e perguntar ao poder público <i aria-hidden="true">→</i></b><span>Para vereadoras, jornalistas, ONGs, conselhos, pesquisadoras e qualquer pessoa</span></a>' +
+    '<a class="door s" href="caminho.html"><b>Preciso de orientação <i aria-hidden="true">→</i></b><span>O caminho de atendimento. Em perigo, 190 e 180.</span></a></div>' +
     '<div class="search"><label for="q" style="margin-top:0">Ou vá direto à sua cidade</label><input id="q" type="text" autocomplete="off" placeholder="Digite o nome da cidade" aria-controls="sug"><ul class="sug" id="sug" hidden></ul></div>' +
     '<div class="small">Exemplos:</div><div class="chips" id="ex"></div>' +
-    '<p class="src" style="margin-top:14px">Sem cadastro. O que você digita fica só no seu aparelho.</p></section>' +
+    '<p class="src" style="margin-top:14px">Sem cadastro. O que você digita fica só no seu aparelho.</p></div>' +
+    '<aside class="hero-viz" aria-labelledby="h-viz"><h2 id="h-viz">Cidades com delegacia da mulher</h2>' +
+    viz("Até 100 mil habitantes", 5) + viz("Cidades médias", 81) + viz("Mais de 500 mil habitantes", 98) +
+    '<p class="src">Fonte: Fórum Brasileiro de Segurança Pública, Retrato dos Feminicídios, dados de 2024.</p></aside></section></div>' +
 
-    '<section aria-labelledby="h-30"><h2 id="h-30">Em 30 segundos</h2><dl class="s30">' +
+    '<div class="wrap">' +
+    '<section aria-labelledby="h-30"><h2 id="h-30">Entenda em 30 segundos</h2><dl class="s30">' +
     '<dt>O problema</dt><dd>Metade dos feminicídios de 2024 foi em cidades com até 100 mil habitantes, onde só 5% têm delegacia da mulher. Nas cidades com mais de 500 mil, 98%. O site não diz que uma coisa causa a outra.</dd>' +
     '<dt>O que falta</dt><dd>Os dados oficiais estão espalhados e são difíceis de comparar entre cidades.</dd>' +
     '<dt>O que o site faz</dt><dd>Mostra, para cada município, o que a fonte oficial registra, compara com cidades do mesmo tamanho e monta um pedido de informação pronto.</dd>' +

@@ -46,10 +46,10 @@ var RP = (function () {
     var b = document.body;
     var topo = '<div class="sos noprint" role="region" aria-label="Ajuda imediata"><div class="wrap">' +
       '<span class="lbl">Em perigo agora?</span>' +
-      '<a class="tel" href="tel:190" aria-label="Ligar 190, polícia">190</a>' +
-      '<a class="tel" href="tel:180" aria-label="Ligar 180, central de atendimento à mulher">Ligue 180</a>' +
+      '<a class="tel p190" href="tel:190" aria-label="Ligar 190, polícia"><b>190</b> Polícia</a>' +
+      '<a class="tel" href="tel:180" aria-label="Ligar 180, central de atendimento à mulher"><b>180</b> Mulher</a>' +
       '<button type="button" id="quick">Sair rápido</button></div></div>' +
-      '<div class="wrap noprint"><header class="brand"><a href="index.html" aria-label="Rede Prometida, página inicial">' + LOGO + 'Rede Prometida</a></header></div>';
+      '<div class="wrap brand-wrap noprint"><header class="brand"><a href="index.html" aria-label="Rede Prometida, página inicial">' + LOGO + 'Rede Prometida</a></header></div>';
     var skip = b.querySelector(".skip");
     skip.insertAdjacentHTML("afterend", topo);
     b.insertAdjacentHTML("beforeend",
