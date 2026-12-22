@@ -7,14 +7,14 @@ document.addEventListener("DOMContentLoaded", function () {
     return '<div class="wrap"><a class="crumb" href="index.html">Voltar ao início</a>' +
       '<h1 id="pg" tabindex="-1">O caminho de atendimento</h1>' +
       '<p class="lead">Passos simples para quem precisa de orientação. Em perigo agora, ligue 190.</p>' +
-      '<div class="help" style="margin:14px 0"><h3>Comece por aqui</h3><div class="tels"><a href="tel:190">Ligar 190</a><a href="tel:180">Ligar 180</a></div><p class="small" style="margin:0">190 é a polícia. O 180 orienta e encaminha, a qualquer hora.</p></div>' +
+      '<div class="help grandes" style="margin:14px 0"><h3>Comece por aqui</h3><div class="tels"><a href="tel:190" aria-label="Ligar 190, polícia"><b>190</b> Polícia</a><a href="tel:180" aria-label="Ligar 180, central de atendimento à mulher"><b>180</b> Mulher</a></div></div>' +
       cidadeHtml +
       '<section aria-labelledby="h-pas"><h2 id="h-pas">Passo a passo</h2><ol class="steps">' +
-      '<li><div><b>Em perigo agora? Ligue 190.</b>É a polícia, a qualquer hora.</div></li>' +
-      '<li><div><b>Ligue 180 para saber a unidade mais próxima</b>O 180 orienta e encaminha. Pergunte onde fica a unidade que atende a sua região e o horário. O 180 também atende por WhatsApp, no número +55 (61) 99610-0180, segundo o guia do Ministério das Mulheres.</div></li>' +
-      '<li><div><b>Ligue antes de ir</b>Os dados e horários do site podem estar desatualizados.</div></li>' +
-      '<li><div><b>Na delegacia, peça o registro e a medida protetiva</b>Pode ser uma delegacia da mulher ou uma delegacia comum. Diga que quer registrar a ocorrência (boletim de ocorrência) e pedir medida protetiva de urgência.</div></li>' +
-      '<li><div><b>Depois do pedido</b>O prazo legal para o juiz decidir sobre a medida protetiva é de até 48 horas, segundo o mesmo guia.</div></li>' +
+      '<li><div><b>Em perigo, ligue 190</b>É a polícia, a qualquer hora.</div></li>' +
+      '<li><div><b>Ligue 180</b>Orienta e encaminha. WhatsApp: +55 (61) 99610-0180.</div></li>' +
+      '<li><div><b>Ligue antes de ir</b>Horários e dados podem estar desatualizados.</div></li>' +
+      '<li><div><b>Peça o registro e a medida protetiva</b>Em delegacia da mulher ou comum.</div></li>' +
+      '<li><div><b>Depois do pedido</b>O juiz tem até 48 horas para decidir.</div></li>' +
       '</ol><p class="src">Fonte: Ministério das Mulheres, Guia prático do Ligue 180, acesso em 20/12/2026. Este site não é um serviço de atendimento e não dá aconselhamento jurídico.</p></section>' +
       '<section aria-labelledby="h-long"><h2 id="h-long">Se a unidade for longe</h2><p>Pergunte ao 180 se há atendimento mais perto, inclusive sala especializada ou atendimento por videoconferência, onde existir. Atendimento virtual não substitui o acolhimento presencial, mas pode ser um primeiro passo.</p></section>' +
       '<section aria-labelledby="h-priv"><h2 id="h-priv">Cuidado com rastros</h2><p>Este site não guarda o que você digita e não tem login. O botão Sair rápido leva a outro site, mas <b>não apaga o histórico do navegador</b>, e a hospedagem pode registrar acessos técnicos. Se você mora com quem agride, considere usar uma aba anônima.</p></section>' +

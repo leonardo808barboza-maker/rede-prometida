@@ -13,7 +13,7 @@ document.addEventListener("DOMContentLoaded", function () {
     '<p class="lead">O atendimento especializado ainda depende de onde ela mora. Os dados oficiais existem, mas estão espalhados. A Rede Prometida reúne, mostra a situação da sua cidade e monta o pedido pronto para perguntar ao órgão certo.</p>' +
     '<p class="small">O site entrega os dados e o modelo de pedido. Quem envia é você.</p>' +
     '<ol class="faixa"><li><b>1</b> Veja a sua cidade</li><li><b>2</b> Compare com cidades do mesmo tamanho</li><li><b>3</b> Pergunte ao órgão certo</li></ol>' +
-    '<div class="doors"><a class="door p" href="quem-cobra.html"><b>Ver minha cidade e perguntar ao poder público <i aria-hidden="true">→</i></b><span>Para vereadoras, jornalistas, ONGs, conselhos, pesquisadoras e qualquer pessoa</span></a>' +
+    '<div class="doors"><a class="door p" href="quem-cobra.html"><b>Ver minha cidade e perguntar ao poder público <i aria-hidden="true">→</i></b><span>Para quem pergunta e cobra: vereadoras, jornalistas, ONGs, conselhos, pesquisadoras e qualquer pessoa</span></a>' +
     '<a class="door s" href="caminho.html"><b>Preciso de orientação <i aria-hidden="true">→</i></b><span>O caminho de atendimento. Em perigo, 190 e 180.</span></a></div>' +
     '<div class="search"><label for="q" style="margin-top:0">Ou vá direto à sua cidade</label><input id="q" type="text" autocomplete="off" placeholder="Digite o nome da cidade" aria-controls="sug"><ul class="sug" id="sug" hidden></ul></div>' +
     '<div class="small">Exemplos:</div><div class="chips" id="ex"></div>' +
@@ -31,7 +31,7 @@ document.addEventListener("DOMContentLoaded", function () {
     '<div class="c"><dt>Se você precisa de ajuda agora</dt><dd>Ligue <a href="tel:190">190</a> (polícia) ou <a href="tel:180">180</a> (orientação, a qualquer hora).</dd></div>' +
     '<div class="c"><dt>O que o site não é</dt><dd>Não é serviço de emergência, nem canal de denúncia, nem ranking de cidades, e não guarda dados de quem usa.</dd></div></dl></section>' +
 
-    '<section aria-labelledby="h-how"><h2 id="h-how">Como funciona</h2><ol class="steps como">' +
+    '<section aria-labelledby="h-how"><h2 id="h-how">Como funciona</h2><p class="destaque">Fazer o dado público sair da planilha e virar pergunta ao órgão certo.</p><ol class="steps como">' +
     '<li><div><b>Veja a sua cidade</b>O que a fonte oficial registra, sempre com fonte e ano.</div></li>' +
     '<li><div><b>Compare</b>Com cidades do mesmo tamanho, no seu estado e no país.</div></li>' +
     '<li><div><b>Pergunte</b>Um pedido de informação pronto, para o órgão certo, com perguntas e solicitações viáveis. Você revisa e envia.</div></li>' +
@@ -63,7 +63,7 @@ document.addEventListener("DOMContentLoaded", function () {
     '<div class="big" id="big" aria-live="polite" aria-atomic="true">5<span> de 100</span></div>' +
     '<p id="dotcap" style="margin-top:8px"></p>' +
     '<p class="src">Fonte: Fórum Brasileiro de Segurança Pública, Retrato dos Feminicídios, dados de 2024. As faixas de porte seguem o relatório.</p>' +
-    '<p class="src" id="base-propria"></p></section>' +
+    '</section>' +
 
     '<section aria-labelledby="h-num"><h2 id="h-num">Onde a violência pesa, a rede é menor</h2>' +
     '<div class="stats tres">' +
@@ -92,14 +92,14 @@ document.addEventListener("DOMContentLoaded", function () {
     '<div class="law" style="margin-top:22px"><b>O que a lei prevê.</b> A Lei 14.541/2023 manda as delegacias da mulher funcionarem 24 horas, inclusive em fins de semana e feriados. Onde não há delegacia da mulher, a delegacia existente deve priorizar o atendimento por agente feminina. A lei não exige uma delegacia da mulher em cada município.</div></section>' +
 
     '<section aria-labelledby="h-alt"><h2 id="h-alt">Nem toda cidade precisa de uma delegacia nova</h2><p>Criar uma delegacia da mulher exige delegada, equipe, prédio e orçamento do Estado. Uma cidade de 15 mil habitantes dificilmente terá uma no curto prazo. Por isso o pedido pergunta também por caminhos mais viáveis:</p>' +
-    RP.altRows() + '<p class="src">Toque para entender cada um. Fontes: Lei 14.541/2023 e Caderno do Ministério da Justiça sobre as delegacias da mulher.</p></section>' +
+    RP.altRows() + '<p class="src">Toque ou clique em cada um para entender. Fontes: Lei 14.541/2023 e Caderno do Ministério da Justiça sobre as delegacias da mulher.</p></section>' +
 
     '<section aria-labelledby="h-quem"><h2 id="h-quem">Quem usa e como</h2>' +
     '<table class="quem"><thead><tr><th scope="col">Quem</th><th scope="col">Como usa</th></tr></thead><tbody>' +
     '<tr><th scope="row">Vereadora</th><td>Vê a lacuna da cidade e usa o pedido como base para o requerimento de informação da Câmara. Leva a resposta ao plenário.</td></tr>' +
     '<tr><th scope="row">Jornalista</th><td>Pergunta ao Estado ou à prefeitura o que a base não mostra e leva a resposta pública à pauta.</td></tr>' +
     '<tr><th scope="row">ONG ou conselho</th><td>Usa a comparação por porte e a resposta do órgão no relatório e na cobrança de articulação com o Estado.</td></tr>' +
-    '<tr><th scope="row">Pesquisadora</th><td>Baixa o CSV dos 5.570 municípios e confere o método e as fontes.</td></tr>' +
+    '<tr><th scope="row">Pesquisadora</th><td>Baixa o <a href="data/csv/municipios.csv" download>CSV dos 5.570 municípios</a> e confere o método e as fontes.</td></tr>' +
     '<tr><th scope="row">Cidadã</th><td>Consulta a cidade, vê o caminho de atendimento ou envia o pedido depois de revisar. Em perigo, 190 e 180.</td></tr></tbody></table>' +
     '<p style="margin-top:14px"><a href="metodologia.html">Ver método, fontes e limites</a></p></section></div>';
 
@@ -142,14 +142,10 @@ document.addEventListener("DOMContentLoaded", function () {
 
   RP.getJSON("data/resumo.json").then(function (r) {
     var a = r.ate_100_mil;
-    document.getElementById("base-propria").textContent =
-      "Na base usada por este site (IBGE, MUNIC 2023): pelo menos " + RP.fmt(a.tem) + " de " + RP.fmt(a.n_municipios) +
-      " cidades até 100 mil informaram ter delegacia da mulher, segundo a prefeitura em 2023 (" + RP.pct(a.pct_se_sem_info_contasse_como_nao_ha) +
-      "). " + RP.fmt(a.nao_ha) + " informaram que não têm e " + RP.fmt(a.sem_info) + " não informaram. Os números das bolinhas são do FBSP.";
     var f = {}; r.por_faixa.forEach(function (x) { f[x.faixa] = x; });
     document.getElementById("chart").innerHTML =
       barra("Até 100 mil habitantes", a) + barra("De 100 a 500 mil", f["100k_500k"]) + barra("Mais de 500 mil", f["mais_500k"]) +
-      '<p class="src">Cada barra soma 100% das cidades da faixa, e o n está ao lado do nome. "Sem informação" aparece aqui e fica fora do denominador na comparação por porte de cada cidade (por isso lá o percentual até 100 mil é 7,2%, e aqui 5,4%). Fonte: IBGE, MUNIC 2023, respondida pela prefeitura, e Censo 2022 para o porte.</p>';
+      '<p class="src">Cada barra soma 100% das cidades da faixa, e o n está ao lado do nome. Aqui contamos todas as cidades, inclusive as que não responderam. Na página de cada cidade, contamos só as que responderam; por isso lá o número é 7,2%. Fonte: IBGE, MUNIC 2023, respondida pela prefeitura, e Censo 2022 para o porte.</p>';
   }).catch(function () {
     document.getElementById("chart").innerHTML = '<p class="src">Não foi possível carregar o gráfico agora. Os números por porte estão na página de método.</p>';
   });

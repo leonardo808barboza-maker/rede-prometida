@@ -58,7 +58,9 @@ var RP = (function () {
       '<p><b>Rede Prometida.</b> Transparência e orientação, não serviço de emergência. Em perigo, 190. Para orientação, 180.</p>' +
       '<p>Os dados podem estar desatualizados. Ligue antes de ir.</p>' +
       '<p>Este site não tem login, não usa cookies de rastreio e não envia o que você digita a nenhum servidor. A hospedagem pode registrar acessos técnicos, como o endereço de IP.</p>' +
-      '<p><a href="metodologia.html">Método, fontes e limites</a> · <a href="quem-cobra.html">Para quem cobra</a> · Desenvolvido com apoio do Claude (Anthropic) · Hackathon de Natal Papo de Dev RJ 2026</p>' +
+      '<p><a href="metodologia.html">Método, fontes e limites</a> · <a href="quem-cobra.html">Para quem pergunta e cobra</a> · <a href="https://github.com/leonardo808barboza-maker/rede-prometida" rel="noopener noreferrer">Código e dados abertos</a></p>' +
+      '<p>Projeto individual do Hackathon de Natal da Papo de Dev RJ, tema Segurança Pública. Leonardo do Nascimento Barboza</p>' +
+      '<p>Desenvolvido com apoio do Claude (Anthropic).</p>' +
       '</div></footer>');
     toastEl = document.getElementById("toast");
     document.getElementById("quick").addEventListener("click", sairRapido);

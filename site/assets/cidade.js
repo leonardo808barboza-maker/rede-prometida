@@ -66,7 +66,7 @@ document.addEventListener("DOMContentLoaded", function () {
       '<div class="resume">' + frase + '</div>' +
       '<p style="margin:12px 0 0"><a class="btn sec full" href="caminho.html?c=' + m.cod_ibge + '">Ver o caminho de atendimento aqui</a></p>' +
       '<section style="border:0;padding-top:26px"><h2>O que a fonte registra</h2>' + rows +
-      '<p class="src">Toque em cada item para entender o que é. Quem responde à MUNIC é a prefeitura, e a delegacia da mulher é do Estado. Ausência na base não prova ausência na cidade. Um serviço pode estar em outra cidade e atender a região.</p>' +
+      '<p class="src">Toque ou clique em cada item para entender o que é. Quem responde à MUNIC é a prefeitura, e a delegacia da mulher é do Estado. Ausência na base não prova ausência na cidade. Um serviço pode estar em outra cidade e atender a região.</p>' +
       '<p class="src"><b>Fora desta lista:</b> atendimento especializado alternativo, patrulha Maria da Penha e juizado ou vara especializada. A MUNIC 2023 não pergunta sobre eles, então o site não tem informação e não mostra uma linha para cada um. Isso não quer dizer que não existam: o pedido de informação pergunta por eles.</p></section>' +
       '</div><div class="col-b">' +
       '<section aria-labelledby="h-cmp"><h2 id="h-cmp">Comparação com cidades do mesmo tamanho</h2><div class="cmp">' + cmpBlock + '</div>' +
