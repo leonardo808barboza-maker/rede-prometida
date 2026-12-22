@@ -10,10 +10,10 @@ Uma plataforma pública e gratuita que mostra, cidade por cidade, onde a rede de
 
 ## 0. Entenda em 30 segundos
 
-- **O problema:** metade dos feminicídios de 2024 foi em cidades com até 100 mil habitantes, onde só 5% têm delegacia da mulher. Nas cidades com mais de 500 mil, 98% (FBSP). O projeto não diz que uma coisa causa a outra.
-- **O que falta:** os dados oficiais estão espalhados e são difíceis de comparar entre cidades.
-- **O que o site faz:** mostra, para cada município, o que a fonte oficial registra, compara com cidades do mesmo tamanho e monta um pedido de informação pronto.
-- **Para quê:** para a pergunta chegar a quem decide. A resposta do órgão é informação pública.
+- **O problema:** o atendimento especializado à mulher depende de onde ela mora. Metade dos feminicídios de 2024 foi em cidades de até 100 mil habitantes, e só 5% delas têm delegacia da mulher (FBSP).
+- **O que falta:** os dados existem, são oficiais e públicos (IBGE, FBSP, CNJ), mas estão espalhados em bases e formatos que a sociedade não consegue ler. Ninguém vê, cidade por cidade, o que existe e o que falta.
+- **O que o site faz:** reúne essas fontes e mostra, para cada um dos 5.570 municípios, a rede registrada e a comparação com cidades do mesmo porte. Depois monta o pedido de informação, com as perguntas certas para o órgão certo.
+- **Para quem:** vereadora, jornalista, ONG, pesquisadora e cidadã. O site entrega os dados e o modelo de pedido. Quem envia é você, e a resposta, ou a falta dela, vira informação pública.
 - **Se você precisa de ajuda agora:** ligue 190 (polícia) ou 180 (orientação, a qualquer hora).
 - **O que o site não é:** não é serviço de emergência, nem canal de denúncia, nem ranking de cidades, e não guarda dados de quem usa.
 
@@ -21,7 +21,7 @@ Uma plataforma pública e gratuita que mostra, cidade por cidade, onde a rede de
 
 1. **Veja a sua cidade:** o que a fonte oficial registra, sempre com fonte e ano.
 2. **Compare:** com cidades do mesmo tamanho, no seu estado e no país.
-3. **Pergunte:** um pedido de informação pronto, para o órgão certo, com perguntas e solicitações viáveis. Você revisa e envia.
+3. **Pergunte:** um pedido de informação pronto, pela Lei de Acesso à Informação, para o órgão certo, com perguntas e solicitações viáveis. Você revisa e envia.
 4. **Use a resposta:** a resposta do órgão é informação pública. Vereadoras levam à Câmara, jornalistas à pauta, ONGs ao relatório. Sem resposta no prazo, cabe recurso.
 
 ---
@@ -104,7 +104,7 @@ Para a mulher, ou para quem está ajudando uma mulher.
 - "Se a unidade for longe" e "Cuidado com rastros" (histórico do celular, mensagens).
 - **Regras de conteúdo:** só texto de fonte oficial, revisado por uma profissional da área. Nenhum endereço, telefone, horário ou rota sem fonte oficial datada. Nenhum aconselhamento jurídico. Sempre "ligue antes de ir".
 
-### Porta 2: "Quero perguntar ao poder público" (Pergunte ao órgão)
+### Porta 2: "Ver minha cidade e perguntar ao poder público" (Pergunte ao órgão)
 
 Para vereadoras, jornalistas, ONGs, conselhos e cidadãs.
 - **Raio-X do município:** população feminina, o que a fonte registra de delegacia da mulher, casa-abrigo, centro de referência e atendimento alternativo, comparação com cidades do mesmo porte, fonte e ano em cada dado. Sem informação aparece como "sem informação", nunca como "não existe".

@@ -14,10 +14,10 @@
 
 ## Entenda em 30 segundos
 
-- **O problema:** metade dos feminicídios de 2024 foi em cidades com até 100 mil habitantes, onde só 5% têm delegacia da mulher. Nas cidades com mais de 500 mil, 98% (FBSP). O projeto não diz que uma coisa causa a outra.
-- **O que falta:** os dados oficiais estão espalhados e são difíceis de comparar entre cidades.
-- **O que o site faz:** mostra, para cada município, o que a fonte oficial registra, compara com cidades do mesmo tamanho e monta um pedido de informação pronto.
-- **Para quê:** para a pergunta chegar a quem decide. A resposta do órgão é informação pública.
+- **O problema:** o atendimento especializado à mulher depende de onde ela mora. Metade dos feminicídios de 2024 foi em cidades de até 100 mil habitantes, e só 5% delas têm delegacia da mulher (FBSP).
+- **O que falta:** os dados existem, são oficiais e públicos (IBGE, FBSP, CNJ), mas estão espalhados em bases e formatos que a sociedade não consegue ler. Ninguém vê, cidade por cidade, o que existe e o que falta.
+- **O que o site faz:** reúne essas fontes e mostra, para cada um dos 5.570 municípios, a rede registrada e a comparação com cidades do mesmo porte. Depois monta o pedido de informação, com as perguntas certas para o órgão certo.
+- **Para quem:** vereadora, jornalista, ONG, pesquisadora e cidadã. O site entrega os dados e o modelo de pedido. Quem envia é você, e a resposta, ou a falta dela, vira informação pública.
 - **Se você precisa de ajuda agora:** ligue 190 (polícia) ou 180 (orientação, a qualquer hora).
 - **O que o site não é:** não é serviço de emergência, nem canal de denúncia, nem ranking de cidades, e não guarda dados de quem usa.
 
@@ -25,7 +25,7 @@
 
 1. **Veja a sua cidade:** o que a fonte oficial registra, sempre com fonte e ano.
 2. **Compare:** com cidades do mesmo tamanho, no seu estado e no país.
-3. **Pergunte:** um pedido de informação pronto, para o órgão certo, com perguntas e solicitações viáveis. Você revisa e envia.
+3. **Pergunte:** um pedido de informação pronto, pela Lei de Acesso à Informação, para o órgão certo, com perguntas e solicitações viáveis. Você revisa e envia.
 4. **Use a resposta:** a resposta do órgão é informação pública. Vereadoras levam à Câmara, jornalistas à pauta, ONGs ao relatório. Sem resposta no prazo, cabe recurso.
 
 ## Sobre o projeto
@@ -58,7 +58,7 @@ O repositório e os materiais ficam acessíveis à organização de 21 a 25/12/2
 - **Raio-X do município** (`cidade.html?c=CODIGO_IBGE`): população e população feminina (Censo 2022), o que a MUNIC 2023 registra, com os status "Tem, segundo a fonte", "Não há, segundo a fonte" e "Sem informação", selo de cobertura, comparação com cidades do mesmo porte (no estado e no Brasil, com o n), delegacia da mulher mais próxima que consta na fonte ("cerca de X km em linha reta entre pontos de referência dos municípios", não é o trajeto) e glossário em cada serviço.
 - **Pedido de informação** (`oficio.html?c=CODIGO_IBGE`): modelo fixo, sem IA, com 5 papéis e 3 destinatários (Secretaria de Segurança Pública, prefeitura ou Tribunal de Justiça), contexto com fonte, perguntas, solicitações viáveis, prazo do art. 11, recurso do art. 15 e canais de protocolo. Copiar, abrir no e-mail, imprimir ou salvar PDF.
 - **Caminho** (`caminho.html`): passos curtos com 190, 180 e WhatsApp do 180, só com o que o guia oficial do Ligue 180 sustenta.
-- **Para quem cobra**, **metodologia** e **dados abertos**: CSV nacional dos 5.570 municípios e CSV da cidade gerado no navegador.
+- **Para quem pergunta e cobra**, **metodologia** e **dados abertos**: CSV nacional dos 5.570 municípios e CSV da cidade gerado no navegador.
 - **Resultado principal:** entre 5.251 cidades até 100 mil habitantes, **pelo menos 281 informaram ter delegacia da mulher, segundo a prefeitura em 2023 (5,4%)**; 3.634 informaram que não têm e 1.336 não informaram. Por faixa de porte, a proporção sobe de 0,9% (até 20 mil, entre as que informaram) para 100% (mais de 500 mil). Tabela completa em [docs/metodologia.md](docs/metodologia.md).
 - **Estados tratados:** cidade não encontrada, fonte sem dado, falha ao carregar, sem JavaScript e impressão.
 

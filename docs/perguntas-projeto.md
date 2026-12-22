@@ -80,9 +80,9 @@ A porta "Preciso de orientação" começa sempre por 190 e Ligue 180, só traz o
 
 ![Caminho de atendimento, começando por 190 e 180](imagens/05-caminho.png)
 
-### Para quem cobra
+### Para quem pergunta e cobra
 
-A porta "Quero perguntar ao poder público" explica, por perfil (vereadora, jornalista, ONG, conselho, pesquisadora, cidadã), o que cada um encontra e o que fazer com a resposta.
+A porta "Ver minha cidade e perguntar ao poder público" explica, por perfil (vereadora, jornalista, ONG, conselho, pesquisadora, cidadã), o que cada um encontra e o que fazer com a resposta.
 
 ![Página Para quem pergunta e cobra](imagens/06-quem-cobra.png)
 
