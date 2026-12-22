@@ -2,7 +2,7 @@
 
 **Hackathon de Natal, Papo de Dev RJ, 2026**  
 **Tema:** Segurança Pública  
-**Participante:** [seu nome completo]  
+**Participante:** Leonardo do Nascimento Barboza  
 **Área de atuação:** [sua área de atuação]  
 **Formato da entrega:** site estático publicado na HostGator  
 **Pitch:** descritivo completo com prints em [docs/perguntas-projeto.md](docs/perguntas-projeto.md#4-faça-o-pitch-do-seu-projeto)  
@@ -10,7 +10,7 @@
 
 **Para quem é:** vereadoras, jornalistas, ONGs, conselhos, pesquisadoras e qualquer pessoa que queira perguntar ao poder público. Se você precisa de ajuda agora, ligue 190 ou 180.
 
-## Em 30 segundos
+## Entenda em 30 segundos
 
 - **O problema:** metade dos feminicídios de 2024 foi em cidades com até 100 mil habitantes, onde só 5% têm delegacia da mulher. Nas cidades com mais de 500 mil, 98% (FBSP). O projeto não diz que uma coisa causa a outra.
 - **O que falta:** os dados oficiais estão espalhados e são difíceis de comparar entre cidades.
@@ -32,7 +32,7 @@
 
 A Rede Prometida é um site público e gratuito que mostra, para cada um dos 5.570 municípios, o que a fonte oficial registra da rede de proteção à mulher (delegacia da mulher, casa-abrigo ou acolhimento, centro de referência), compara a cidade com outras do mesmo porte e entrega um **pedido de acesso à informação pronto** (Lei 12.527/2011), endereçado ao órgão certo, para perguntar o que está sendo feito. O pedido nunca pede só "criem uma delegacia": pergunta por agente feminina e sala reservada, videoconferência com unidade especializada, capacitação da equipe e atendimento regional.
 
-Há duas portas. **"Preciso de orientação"** leva ao caminho de atendimento, que começa sempre por 190 e Ligue 180. **"Quero perguntar ao poder público"** é para vereadoras, jornalistas, ONGs, conselhos e cidadãs, e leva ao pedido.
+Há duas portas. **"Preciso de orientação"** leva ao caminho de atendimento, que começa sempre por 190 e Ligue 180. **"Ver minha cidade e perguntar ao poder público"** (a página "Para quem pergunta e cobra") é para vereadoras, jornalistas, ONGs, conselhos e cidadãs, e leva ao pedido.
 
 O site não coleta dados, não tem login, não usa cookies de rastreio e não faz requisições a serviços de terceiros. Não é serviço de emergência: em perigo, 190 e Ligue 180.
 
@@ -46,7 +46,7 @@ O site não coleta dados, não tem login, não usa cookies de rastreio e não fa
 
 ## Versão entregue
 
-**Identificação da versão:** o link do commit entregue vai no e-mail de submissão. O conteúdo de `site/` neste repositório é idêntico ao do commit [`b87f305`](https://github.com/leonardo808barboza-maker/rede-prometida/commit/b87f305), que é a versão publicada na hospedagem. Depois desse commit só houve mudanças em documentação, fora de `site/` (confira com `git diff b87f305 HEAD --stat -- site`, que deve sair vazio).
+**Identificação da versão:** o link do commit entregue vai no e-mail de submissão. O conteúdo de `site/` neste repositório é idêntico ao do commit [`30ac95f`](https://github.com/leonardo808barboza-maker/rede-prometida/commit/30ac95f), que é a versão publicada na hospedagem. Depois desse commit só houve mudanças em documentação, fora de `site/` (confira com `git diff 30ac95f HEAD --stat -- site`, que deve sair vazio).
 
 O repositório e os materiais ficam acessíveis à organização de 21 a 25/12/2026, sem alteração da versão entregue.
 

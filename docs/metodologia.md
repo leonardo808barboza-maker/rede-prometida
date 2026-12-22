@@ -144,3 +144,9 @@ O selo "Cobertura da fonte: X de 3" conta só os três serviços que a MUNIC 202
 - **Fórmulas, com exemplo real** (também em `metodologia.html`): percentual na faixa = Tem ÷ (Tem + Não há). Faixa de 50 a 100 mil no Brasil: 151 ÷ (151 + 187) = 44,7%. Até 100 mil: 281 ÷ (281 + 3.634) = 7,2%, e o piso 281 ÷ 5.251 = 5,4%.
 - **Linhas da página da cidade:** só os três serviços que a MUNIC 2023 pergunta têm linha (delegacia da mulher, casa-abrigo ou acolhimento, centro de referência). Atendimento alternativo, patrulha e juizado viraram uma nota, porque três linhas sempre "Sem informação" confundiam a leitura. O CSV da cidade continua listando as seis linhas.
 
+## Primeira tela e layout de computador
+
+- A primeira tela diz o que o site é antes dos botões e mostra, no computador (a partir de 900 px), três barras com os números do FBSP (5%, 81% e 98%). São os mesmos da seção das 100 bolinhas.
+- A linha "Na base usada por este site: pelo menos 281 de 5.251 cidades" saiu da página inicial. O número continua no gráfico por porte, na página de método e neste documento.
+- A barra de emergência usa vermelho só no 190. O botão Sair rápido não apaga o histórico do navegador.
+

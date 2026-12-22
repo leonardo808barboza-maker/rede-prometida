@@ -54,7 +54,9 @@ O Brasil registrou 1.568 feminicídios em 2025 (B5). Metade dos feminicídios de
 
 Os números medem um tipo de crime e não afirmam causa: o projeto mostra que a rede é desigual justamente onde o risco medido é maior.
 
-![Página inicial, com as 100 bolinhas que mostram em cada 100 cidades quantas têm delegacia da mulher](imagens/01-inicio-bolinhas.png)
+![Primeira tela no computador: o que o site é, as duas portas, a busca e os números do FBSP](imagens/01-inicio-bolinhas.png)
+
+![Primeira tela no celular (largura 390)](imagens/home-390.png)
 
 ### A solução: o pedido pronto
 
@@ -82,7 +84,7 @@ A porta "Preciso de orientação" começa sempre por 190 e Ligue 180, só traz o
 
 A porta "Quero perguntar ao poder público" explica, por perfil (vereadora, jornalista, ONG, conselho, pesquisadora, cidadã), o que cada um encontra e o que fazer com a resposta.
 
-![Página para quem pode perguntar e cobrar](imagens/06-quem-cobra.png)
+![Página Para quem pergunta e cobra](imagens/06-quem-cobra.png)
 
 ### Por que importa
 

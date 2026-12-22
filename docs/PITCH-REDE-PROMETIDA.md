@@ -8,7 +8,7 @@ Uma plataforma pública e gratuita que mostra, cidade por cidade, onde a rede de
 
 **Para quem é:** vereadoras, jornalistas, ONGs, conselhos, pesquisadoras e qualquer pessoa que queira perguntar ao poder público. Se você precisa de ajuda agora, ligue 190 ou 180.
 
-## 0. Em 30 segundos
+## 0. Entenda em 30 segundos
 
 - **O problema:** metade dos feminicídios de 2024 foi em cidades com até 100 mil habitantes, onde só 5% têm delegacia da mulher. Nas cidades com mais de 500 mil, 98% (FBSP). O projeto não diz que uma coisa causa a outra.
 - **O que falta:** os dados oficiais estão espalhados e são difíceis de comparar entre cidades.
