@@ -7,7 +7,7 @@ document.addEventListener("DOMContentLoaded", function () {
     return '<div class="wrap"><a class="crumb" href="index.html">Voltar ao início</a>' +
       '<h1 id="pg" tabindex="-1">O caminho de atendimento</h1>' +
       '<p class="lead">Você não precisa decidir tudo agora. Estes são passos simples para quem precisa de orientação. Em perigo agora, ligue 190.</p>' +
-      '<div class="help grandes" style="margin:14px 0"><h3>Comece por aqui</h3><div class="tels"><a href="tel:190" aria-label="Ligar 190, polícia"><b>190</b> Polícia</a><a href="tel:180" aria-label="Ligar 180, central de atendimento à mulher"><b>180</b> Mulher</a></div></div>' +
+      '<div class="help grandes" style="margin:14px 0"><h3>Comece por aqui</h3><div class="tels"><a href="tel:190" aria-label="Ligue 190, polícia"><span>Ligue <b>190</b> Polícia</span></a><a href="tel:180" aria-label="Ligue 180, Central da Mulher"><span>Ligue <b>180</b> Central da Mulher</span></a></div></div>' +
       cidadeHtml +
       '<section aria-labelledby="h-pas"><h2 id="h-pas">Passo a passo</h2><ol class="steps">' +
       '<li><div><b>Em perigo, ligue 190</b>É a polícia, a qualquer hora.</div></li>' +
@@ -35,7 +35,7 @@ document.addEventListener("DOMContentLoaded", function () {
   RP.municipio(cod).then(function (m) {
     if (!m) { RP.naoEncontrada(app); return; }
     var st = m.rede.delegacia_mulher.status, onde;
-    if (st === "tem") onde = "Segundo a fonte, " + RP.esc(m.nome) + " tem delegacia da mulher. Confirme o horário por telefone antes de ir.";
+    if (st === "tem") onde = "Segundo a fonte, " + RP.esc(m.nome) + " tem delegacia da mulher. O site não traz endereço nem horário, porque a fonte não informa. Ligue 180 ou confira no site da Polícia Civil do estado antes de ir.";
     else if (st === "nao_ha") onde = "Segundo a fonte, não consta delegacia da mulher em " + RP.esc(m.nome) + ". Isso não quer dizer que não haja atendimento: pela Lei 14.541/2023, a delegacia existente deve priorizar o atendimento da mulher por agente feminina, e qualquer delegacia pode registrar a ocorrência.";
     else onde = "A fonte oficial não traz informação sobre delegacia da mulher em " + RP.esc(m.nome) + ". Isso não significa que não exista. Pergunte ao 180.";
     var near = (m.mais_proxima && st !== "tem") ? '<div class="resume" style="margin-top:10px">Delegacia da mulher mais próxima que consta na fonte: <b>' + RP.esc(m.mais_proxima.nome) + ' (' + m.mais_proxima.uf + ')</b>, a ' + RP.textoDistancia(m.mais_proxima) + '. Não é o trajeto. Pergunte ao 180 qual unidade atende a sua região.</div>' : "";
